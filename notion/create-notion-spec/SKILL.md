@@ -23,6 +23,8 @@ Show the source title, canonical issue URL, owner/repository and key requirement
 
 If the problem, intended behavior or a material rule is unclear, ask focused questions about those gaps and wait. Distinguish user clarifications from the official issue when presenting the result. Do not invent requirements or edit GitHub or Notion during intake.
 
+If resuming an interrupted publication, follow the recovery instructions below before entering the normal preview flow.
+
 ## Prepare the business spec for preview
 
 Use the effective setup-notion mapping and current native template. Combine the template's title prefix, if present, with the source title in `specs.properties.title` without repeating the prefix. Write for customers, product and engineering in Brazilian Portuguese. Route content by meaning to the configured `specs.sections` headings, including renamed sections.
@@ -44,7 +46,7 @@ Before showing the draft in the preview, compare it with the full issue and iden
 
 ## Resolve the destination before drafting
 
-Keep GitHub and Notion read-only through preview approval. On every run, follow setup-notion's shared settings and validation rules for the **issue repository**. Reload effective settings and inspect both live schemas and the native template. Use current names by property ID, options, prefix, defaults and layout. If settings are missing or incompatible, explain the gap and offer setup-notion for the affected modules. After setup, resume with the same issue URL and repeat the reads and checks. Stop if unresolved.
+Keep GitHub and Notion read-only through preview approval. For every creation or update, follow setup-notion's shared settings and validation rules for the **issue repository**. Reload effective settings and inspect both live schemas and the native template. Use current names by property ID, options, prefix, defaults and layout. If settings are missing or incompatible, explain the gap and offer setup-notion for the affected modules. After setup, resume with the same issue URL and repeat the reads and checks. Stop if unresolved.
 
 Compare the issue repository URL with the mapped Projetos repository field using setup-notion's normalization. Check all pages. Use a unique match automatically. For multiple matches show the candidates with links. For none offer accessible projects or ask for a project link. In both cases wait for explicit selection and verify membership in Projetos.
 
@@ -61,3 +63,25 @@ Show the complete proposal in Brazilian Portuguese:
 - Full proposed text under the configured headings in template order. Identify the related tasks area and embedded content to preserve.
 
 Invite approval, adjustments or cancellation. Stop on cancellation. Validate changes and show the entire revised preview after any adjustment. Require explicit approval of this exact final version before any publication. Choices, setup confirmation, agreement to consider an update and silence never count as approval.
+
+## Publish the approved creation
+
+Immediately repeat the issue URL lookup before creating. If a match appears, return to the existing page flow. If the connector cannot apply the native template or safely edit its sections, explain the missing capability and stop.
+
+Create one page in Specs using the configured native template. Include the canonical issue URL in the creation request and retain the returned page ID and link. Allow for asynchronous template application. Re-read until the expected layout is present, pausing on timeout. Never rebuild the template or replace the page body.
+
+Fill only the approved title, project relation, issue URL, category, priority, date-only or empty due date and mapped section content. Preserve template formatting, icon, owner and status defaults, Tasks, related tasks section and embedded database. Verify the resulting page against the approved preview and preserved structure by reading it back. Return the verified page link even if GitHub sharing is skipped or fails.
+
+## Share the verified link after creation or update
+
+Check the source repository's current visibility and read all issue comments before posting. If any already links to the same Notion page (compare page IDs across URL variants), report it and skip posting. Stop sharing on unknown visibility or incomplete reads.
+
+For a private repository, add one short Brazilian Portuguese comment linking to the page. For a public repository, first ask explicitly whether to share this link publicly on this issue. Preview approval alone does not authorize sharing. On refusal or silence leave GitHub unchanged. Never change page permissions.
+
+## Resume interrupted publication
+
+On partial failure report confirmed steps, known issue and page links, the failed or uncertain operation and pending work. On a request to resume, use confirmed results from the conversation or user and fresh connector reads before repeating any write.
+
+- If only sharing remains after verified publication, go directly to sharing with the confirmed issue and page links. Skip drafting, destination setup, approval and all Notion writes. Recheck visibility, authorization and comments even after a lost response.
+- For interrupted creation, locate the page by returned ID or canonical issue URL and verify its identity. A missing search result after an uncertain write is insufficient to retry creation. Pause until the outcome is known.
+- On a confirmed partial page, wait for the native template and compare current values with the approved preview. Finish only missing edits to untouched fields or placeholders. Keep completed work. If approval is unavailable, the proposal changed or edits are ambiguous, reconcile differences and obtain fresh preview approval before writing. Verify the page before sharing.
