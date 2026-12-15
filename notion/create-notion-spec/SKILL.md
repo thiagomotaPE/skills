@@ -25,6 +25,14 @@ If the problem, intended behavior or a material rule is unclear, ask focused que
 
 If resuming an interrupted publication, follow the recovery instructions below before entering the normal preview flow.
 
+## Resolve the destination before drafting
+
+Keep GitHub and Notion read-only through preview approval. For every creation or update, follow setup-notion's shared settings and validation rules for the **issue repository**. Reload effective settings and inspect both live schemas and the native template. Use current names by property ID, options, prefix, defaults and layout. If settings are missing or incompatible, explain the gap and offer setup-notion for the affected modules. After setup, resume with the same issue URL and repeat the reads and checks. Stop if unresolved.
+
+Compare the issue repository URL with the mapped Projetos repository field using setup-notion's normalization. Check all pages. Use a unique match automatically. For multiple matches show the candidates with links. For none offer accessible projects or ask for a project link. In both cases wait for explicit selection and verify membership in Projetos.
+
+Search all Specs by the canonical issue URL in the mapped issue field, across projects. Never interpret failed or incomplete reads as absence. Only zero matches allow creation. Otherwise show matching links and offer an update instead. Stop on refusal. Resolve multiple matches explicitly before proceeding. For updates retain management data, skip creation questions and reconcile differences before final approval.
+
 ## Prepare the business spec for preview
 
 Use the effective setup-notion mapping and current native template. Combine the template's title prefix, if present, with the source title in `specs.properties.title` without repeating the prefix. Write for customers, product and engineering in Brazilian Portuguese. Route content by meaning to the configured `specs.sections` headings, including renamed sections.
@@ -44,13 +52,11 @@ Derive observable acceptance criteria in `acceptance` from stories, business rul
 
 Before showing the draft in the preview, compare it with the full issue and identified clarifications in both directions. Restore omitted scenarios and limits, remove unsupported claims and check that every criterion follows from the source or an explicit clarification. Ask about unresolved contradictions before proceeding. Drafting makes no external changes.
 
-## Resolve the destination before drafting
+## Reconcile an existing spec
 
-Keep GitHub and Notion read-only through preview approval. For every creation or update, follow setup-notion's shared settings and validation rules for the **issue repository**. Reload effective settings and inspect both live schemas and the native template. Use current names by property ID, options, prefix, defaults and layout. If settings are missing or incompatible, explain the gap and offer setup-notion for the affected modules. After setup, resume with the same issue URL and repeat the reads and checks. Stop if unresolved.
+For updates, read the selected page and its full nested content. Compare the current title, project and mapped sections with the draft. Show current and proposed values side by side, including additions, removals and implications for related criteria. Keep management properties and manual additions intact. Never copy edits back to the source issue.
 
-Compare the issue repository URL with the mapped Projetos repository field using setup-notion's normalization. Check all pages. Use a unique match automatically. For multiple matches show the candidates with links. For none offer accessible projects or ask for a project link. In both cases wait for explicit selection and verify membership in Projetos.
-
-Search all Specs by the canonical issue URL in the mapped issue field, across projects. Never interpret failed or incomplete reads as absence. Only zero matches allow creation. Otherwise show matching links and offer an update instead. Stop on refusal. Resolve multiple matches explicitly before proceeding. For updates retain management data, skip creation questions and reconcile differences before final approval.
+Ask separately for each change that could overwrite a contribution or whose origin is uncertain. Without reliable history treat divergent existing text as uncertain. Offer to keep the current value, accept the proposal or supply revised wording. Wait for each decision or cancellation. Apply each choice consistently across affected passages in the preview, flag departures from GitHub and resolve any remaining conflicts before requesting approval.
 
 ## Collect creation choices and request approval
 
@@ -63,6 +69,16 @@ Show the complete proposal in Brazilian Portuguese:
 - Full proposed text under the configured headings in template order. Identify the related tasks area and embedded content to preserve.
 
 Invite approval, adjustments or cancellation. Stop on cancellation. Validate changes and show the entire revised preview after any adjustment. Require explicit approval of this exact final version before any publication. Choices, setup confirmation, agreement to consider an update and silence never count as approval.
+
+After approval follow only the publication path for the approved operation.
+
+## Publish the approved update
+
+Recheck the source issue, URL match and selected page against the reviewed versions. If anything material changed, refresh the comparison, revisit affected decisions and obtain fresh approval. Never fall back to creation.
+
+Edit only approved differences in the title, project relation and mapped blocks in place on that page ID. Skip unchanged values. Preserve management data, comments and their anchors, manual additions, formatting, Tasks, related tasks and embedded content. Never reapply the template. Stop and explain if safe targeted edits are unavailable.
+
+Read back the same page to verify the reconciled preview and preserved content. Return its link and proceed to sharing. If interrupted, report progress and on resume compare fresh reads with the approved changes. Skip completed edits and reconcile any new discrepancies before continuing.
 
 ## Publish the approved creation
 
