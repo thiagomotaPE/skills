@@ -1,2 +1,43 @@
-# skills
-Minhas skills
+﻿# Specs do GitHub no Notion
+
+Use `setup-notion` para configurar o destino e `create-notion-spec` para publicar uma spec de negócio em português brasileiro. O título e o corpo atuais da issue são a referência oficial. Cada publicação é manual.
+
+## Instalação
+
+Use um agente que leia skills em `SKILL.md` e possa gravar arquivos privados no diretório do usuário. Autentique os conectores pelo próprio agente e confira os acessos.
+
+- **Notion** deve identificar o workspace, consultar bases, esquemas, relações, modelos e páginas, criar páginas com o modelo nativo e editar seções preservando conteúdo incorporado.
+- **GitHub** deve ler issues, visibilidade e comentários. Para publicar o link de retorno, permita também comentar.
+
+Baixe ou clone este repositório. Copie as pastas [setup-notion](notion/setup-notion/) e [create-notion-spec](notion/create-notion-spec/) inteiras, lado a lado, para o diretório de skills reconhecido pelo agente. Cada pasta deve conter seu próprio `SKILL.md`. Recarregue as skills e confira se ambos os nomes aparecem. Se o agente usa um importador, importe cada pasta separadamente.
+
+## Configuração
+
+Peça ao agente “Use setup-notion para configurar todos os módulos no escopo global”. Escolha o workspace e forneça os links das bases existentes de Projetos e Specs e do modelo nativo de Specs. Confira os campos e as seções antes de confirmar. Em Projetos, Repositorio deve identificar a URL do repositório. Em Specs, Projeto deve apontar para Projetos e Issue Github deve aceitar uma URL. Os nomes podem ser adaptados.
+
+A configuração global fica em `~/.config/notion-skills/config.json`. Em um repositório, peça “Use setup-notion para trocar apenas o modelo de Specs neste repositório”. Para `loja/app`, os ajustes ficam em `~/.config/notion-skills/repos/github.com/loja/app.json` e prevalecem somente nas chaves definidas. Mantenha esses arquivos privados e sem credenciais. Peça “Use setup-notion para validar Specs” para conferir o resultado sem gravar alterações.
+
+## Publicação
+
+Substitua os dados fictícios nos pedidos abaixo.
+
+| Situação | Pedido ao agente |
+| --- | --- |
+| Qualquer repositório acessível | Use create-notion-spec https://github.com/loja/app/issues/17 |
+| Dentro do repositório loja/app | Use create-notion-spec 17 |
+| Após o to-spec de Matt Pocock publicar uma única issue de spec na mesma conversa | Use create-notion-spec |
+
+O fluxo original de Matt Pocock permanece intacto. Se houver dúvida sobre a issue, forneça a URL. Issues escritas manualmente também funcionam.
+
+Confira o projeto encontrado pelo repositório da issue. Se necessário, escolha entre os projetos disponíveis. Na criação, escolha Categoria e Prioridade e informe o Prazo em DD/MM/AAAA ou deixe em branco. Status e Responsável vêm do modelo.
+
+Se já houver uma página com a URL da issue, revise as diferenças e decida cada conflito antes de atualizar. Os dados de gestão, comentários, tarefas e conteúdo manual adicional são preservados.
+
+Revise a origem, o projeto, as propriedades e o conteúdo na prévia. Peça ajustes, cancele ou aprove explicitamente para gravar. Você receberá o link da página verificada. Em repositório privado, a skill comenta o link uma única vez. **Em repositório público, compartilhar o link exige autorização separada.**
+
+## Solução de problemas
+
+- **Configuração ausente ou incompatível** — Aceite o setup oferecido para retomar a mesma issue. Confira acessos, links, tipos e destino da relação. Se o modelo mudou, atualize o mapeamento de Specs no escopo correto e valide novamente.
+- **Publicação interrompida** — Confira as etapas concluídas e peça para retomar na mesma conversa. Se necessário, forneça os links da issue e da página. Se a criação estiver incerta, confirme o resultado antes de repetir. Se só o comentário falhou, a skill verifica os comentários e retoma essa etapa sem regravar a página.
+
+Para experimentar sem usar dados reais, siga o [roteiro de verificação isolada](tests/9.md).
