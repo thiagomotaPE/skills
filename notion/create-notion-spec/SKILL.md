@@ -9,7 +9,7 @@ Run only when requested. Use Brazilian Portuguese throughout the conversation an
 
 ## Identify the source issue
 
-Resolve one issue before reading it. Explicit input takes precedence over conversation history.
+For a requested retry of sharing alone after verified publication, go straight to recovery. Otherwise resolve one issue before reading it. Explicit input takes precedence over conversation history.
 
 - For a GitHub issue URL, use its repository and number, even outside the current checkout.
 - For a number (17 or #17), resolve the current checkout's GitHub repository.
@@ -28,6 +28,8 @@ If resuming an interrupted publication, follow the recovery instructions below b
 ## Resolve the destination before drafting
 
 Keep GitHub and Notion read-only through preview approval. For every creation or update, follow setup-notion's shared settings and validation rules for the **issue repository**. Reload effective settings and inspect both live schemas and the native template. Use current names by property ID, options, prefix, defaults and layout. If settings are missing or incompatible, explain the gap and offer setup-notion for the affected modules. After setup, resume with the same issue URL and repeat the reads and checks. Stop if unresolved.
+
+During pre-write checks and recovery, repeat the reads and validation below without restarting operation selection. Retain confirmed selections while valid. For an existing target verify that the URL lookup still identifies the selected page. Pause on uncertain identity.
 
 Compare the issue repository URL with the mapped Projetos repository field using setup-notion's normalization. Check all pages. Use a unique match automatically. For multiple matches show the candidates with links. For none offer accessible projects or ask for a project link. In both cases wait for explicit selection and verify membership in Projetos.
 
@@ -70,15 +72,17 @@ Show the complete proposal in Brazilian Portuguese:
 
 Invite approval, adjustments or cancellation. Stop on cancellation. Validate changes and show the entire revised preview after any adjustment. Require explicit approval of this exact final version before any publication. Choices, setup confirmation, agreement to consider an update and silence never count as approval.
 
-After approval follow only the publication path for the approved operation.
+## Recheck before writing
+
+Immediately before creating, updating or resuming page edits, reread the issue title and body and repeat destination validation. Check both schemas, project, native template, defaults, options, approved choices and any existing page against the reviewed state. Stop on incompatibility. For material changes refresh affected choices and decisions, reconcile existing content and obtain fresh approval of the complete preview before repeating these checks. Follow only the approved operation.
 
 ## Publish the approved update
 
-Recheck the source issue, URL match and selected page against the reviewed versions. If anything material changed, refresh the comparison, revisit affected decisions and obtain fresh approval. Never fall back to creation.
+Never fall back to creation.
 
 Edit only approved differences in the title, project relation and mapped blocks in place on that page ID. Skip unchanged values. Preserve management data, comments and their anchors, manual additions, formatting, Tasks, related tasks and embedded content. Never reapply the template. Stop and explain if safe targeted edits are unavailable.
 
-Read back the same page to verify the reconciled preview and preserved content. Return its link and proceed to sharing. If interrupted, report progress and on resume compare fresh reads with the approved changes. Skip completed edits and reconcile any new discrepancies before continuing.
+Read back the same page to verify the reconciled preview and preserved content. Return its link and proceed to sharing.
 
 ## Publish the approved creation
 
@@ -99,5 +103,10 @@ For a private repository, add one short Brazilian Portuguese comment linking to 
 On partial failure report confirmed steps, known issue and page links, the failed or uncertain operation and pending work. On a request to resume, use confirmed results from the conversation or user and fresh connector reads before repeating any write.
 
 - If only sharing remains after verified publication, go directly to sharing with the confirmed issue and page links. Skip drafting, destination setup, approval and all Notion writes. Recheck visibility, authorization and comments even after a lost response.
-- For interrupted creation, locate the page by returned ID or canonical issue URL and verify its identity. A missing search result after an uncertain write is insufficient to retry creation. Pause until the outcome is known.
-- On a confirmed partial page, wait for the native template and compare current values with the approved preview. Finish only missing edits to untouched fields or placeholders. Keep completed work. If approval is unavailable, the proposal changed or edits are ambiguous, reconcile differences and obtain fresh preview approval before writing. Verify the page before sharing.
+
+For any interrupted creation or update:
+
+1. Repeat source intake and destination validation, including effective settings, both live schemas, native template, project and URL search. Verify the original page by ID and issue URL. Never switch pages or create a replacement. If creation was uncertain, an empty search cannot prove failure. Wait for confirmation. Only confirmed non-creation allows restarting the creation flow.
+2. For partial creation wait for template application. Read the entire page including nested content. Compare the current source, destination and remaining edits with the approved preview, accounting for confirmed writes. Preserve completed work and later contributions.
+3. If approval or its exact preview is unavailable, anything material changed or authorship is unclear, rebuild the proposal, reconcile each conflict and obtain explicit approval of a fresh complete preview. Keep existing management data. For partial creation validate remaining creation choices again.
+4. Apply the pre-write checks above, then resume only outstanding approved edits on that ID using the original operation's preservation rules. Only fill untouched placeholders or fields unless a replacement was specifically reconciled and approved. Never reapply the template. Verify the complete page before sharing.

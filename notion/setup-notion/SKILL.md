@@ -57,11 +57,11 @@ For each mismatch report expected and observed values and offer compatible alter
 
 ## Shared user settings
 
-On every invocation and after setup, reload global `~/.config/notion-skills/config.json` and the target repository's private `~/.config/notion-skills/repos/<host>/<owner>/<repo>.json`. Use the issue repository when supplied, otherwise the current Git remote. Normalize GitHub SSH and HTTPS addresses to lowercase host, owner and repository, stripping a trailing slash and .git suffix. Use only safe path segments. Ask for the repository identity if ambiguous or required for local setup. Outside a repository use global settings alone.
+On every invocation and after setup, reload global `~/.config/notion-skills/config.json` and the target repository's private `~/.config/notion-skills/repos/<host>/<owner>/<repo>.json`. Always use the supplied issue repository, even outside a checkout or inside another repository. Otherwise use the specified repository or current Git remote. Normalize GitHub SSH and HTTPS addresses to lowercase host, owner and repository, stripping a trailing slash and .git suffix. Use only safe path segments. Ask for the repository identity if ambiguous or required for local setup. Fall back to global settings alone only when no repository is known.
 
 Treat missing files as empty. Stop on unreadable or malformed settings without overwriting them. Merge recursively by key, preferring repository values and inheriting every other global value. Use this effective configuration for validation and publication. For explicit global edits, validate global settings alone. Request only missing information or requested changes.
 
-For changes, clarify global or repository scope before validation if unspecified. Patch only confirmed fields in that file. Never copy inherited values into overrides. Show which values are inherited and which are local. Recompute and report the effective result, including overrides that mask global edits.
+For changes, clarify global or repository scope before validation if unspecified. Patch only confirmed fields in that file. To restore inheritance, remove only the selected override key and validate the resulting effective settings before saving. To pin a value locally, explicitly store it even if it equals today's global value. Ask if intent is unclear. Never copy unrelated inherited values. Show which values are inherited and which are local. Recompute and report the effective result, including overrides that mask global edits.
 
 Use UTF-8 JSON with up to three top-level objects. Store only these settings:
 
