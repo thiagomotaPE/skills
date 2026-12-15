@@ -41,3 +41,23 @@ Leave unsupported optional content empty. Never turn missing information into a 
 Derive observable acceptance criteria in `acceptance` from stories, business rules and Testing Decisions. State the conditions, action and expected result for each distinct behavior, including exceptions and boundary cases. Keep relevant test decisions and their purpose in `decisions`. Describe what users can verify in the criteria without prescribing test procedures.
 
 Before showing the draft in the preview, compare it with the full issue and identified clarifications in both directions. Restore omitted scenarios and limits, remove unsupported claims and check that every criterion follows from the source or an explicit clarification. Ask about unresolved contradictions before proceeding. Drafting makes no external changes.
+
+## Resolve the destination before drafting
+
+Keep GitHub and Notion read-only through preview approval. On every run, follow setup-notion's shared settings and validation rules for the **issue repository**. Reload effective settings and inspect both live schemas and the native template. Use current names by property ID, options, prefix, defaults and layout. If settings are missing or incompatible, explain the gap and offer setup-notion for the affected modules. After setup, resume with the same issue URL and repeat the reads and checks. Stop if unresolved.
+
+Compare the issue repository URL with the mapped Projetos repository field using setup-notion's normalization. Check all pages. Use a unique match automatically. For multiple matches show the candidates with links. For none offer accessible projects or ask for a project link. In both cases wait for explicit selection and verify membership in Projetos.
+
+Search all Specs by the canonical issue URL in the mapped issue field, across projects. Never interpret failed or incomplete reads as absence. Only zero matches allow creation. Otherwise show matching links and offer an update instead. Stop on refusal. Resolve multiple matches explicitly before proceeding. For updates retain management data, skip creation questions and reconcile differences before final approval.
+
+## Collect creation choices and request approval
+
+For creation list all current category and priority options. Suggest only a category based on the issue. Require explicit valid choices for both even with a single option. Offer a blank due date or a real calendar date in DD/MM/AAAA without time. Ask again for missing required choices or invalid input. Inherit owner and status from the native template.
+
+Show the complete proposal in Brazilian Portuguese:
+
+- Creation or update, source title and issue link, workspace, Specs destination and existing page link for updates.
+- All mapped properties with current names and proposed values, including the prefixed title, selected project relation, canonical issue URL, management values and preserved tasks.
+- Full proposed text under the configured headings in template order. Identify the related tasks area and embedded content to preserve.
+
+Invite approval, adjustments or cancellation. Stop on cancellation. Validate changes and show the entire revised preview after any adjustment. Require explicit approval of this exact final version before any publication. Choices, setup confirmation, agreement to consider an update and silence never count as approval.
