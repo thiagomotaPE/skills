@@ -1,33 +1,16 @@
 # Validate the mapping
 
-Read the relevant live schemas (IDs, names, types, options and relation targets) and, for Specs, inspect the native template including its headings and embedded content. Propose the following defaults. Show actual matches and let the user redirect any field or section before saving. Require distinct, unambiguous targets. Resolve existing property IDs first so renames survive.
+Inspect the relevant live source schema and connector capabilities for the operation. Require only two distinct Specs properties:
 
-| Property key | Suggested name | Required capability |
-| --- | --- | --- |
-| projects.properties.repository | Repositorio | URL or text containing a repository URL |
-| specs.properties.title | Spec | title |
-| specs.properties.project | Projeto | relation targeting the exact Projetos source ID |
-| specs.properties.issue | Issue Github | URL |
-| specs.properties.category | Categoria | select or multi-select with available options |
-| specs.properties.priority | Prioridade | select with available options |
-| specs.properties.due | Prazo | date |
-| specs.properties.owner | Responsável | people |
-| specs.properties.status | Status | status or select |
-| specs.properties.tasks | Tasks | relation to tasks |
+- `specs.properties.title` must be a writable title.
+- `specs.properties.issue` must be a writable URL or text property that stores the full canonical issue URL without truncation and supports exact lookup. A body link or general search cannot substitute.
 
-Verify title, project, issue, category, priority and due support writing and the issue URL supports lookup. Preserve owner and status defaults, Tasks and the related tasks area.
+For an enabled project link, verify `specs.properties.project` is a writable relation targeting the exact Projetos source. For Projetos, map `projects.properties.repository` to a readable URL or text property containing the repository URL. Management fields, tasks, specific templates and section names are never prerequisites for configuring Specs.
 
-Map each specs.sections key to one unique heading in the live template. Verify that each content area can be filled without replacing embedded databases or unrelated content.
+## Verify each capability separately
 
-| Key | Suggested heading |
-| --- | --- |
-| problem | Problema que a spec resolve |
-| solution | Solução proposta |
-| stories | Histórias do usuário |
-| decisions | Decisões de implementação |
-| scope | Fora do escopo |
-| notes | Observações |
-| acceptance | Critério de aceite |
-| tasks | Tarefas relacionadas |
+1. Identify each property within its source by stable ID when available. Otherwise require a unique exact name and compatible type in the live schema. Use meaning and type to suggest mappings regardless of language. Ask about ambiguous alternatives.
+2. Check which reference the connector actually accepts for queries. During Specs setup or validation, run a read-only equality lookup on the mapped property across the source using the canonical issue URL or a synthetic probe such as `https://github.com/example/demo/issues/17`. Use the exact current name when required, even if an ID identifies the field. A successful zero count demonstrates a working query. An error or incomplete read does not.
+3. Separately check accepted write parameters, field limits and available permission information for the intended action. Use the connector's declared interface, never assume API parity or infer write access from a read. Never test a write during setup. Report unverified permissions separately from missing write support.
 
-For each mismatch report expected and observed values and offer compatible alternatives. Ask for missing or ambiguous mappings. Recheck corrections against live resources. Never save an invalid mapping.
+For missing capabilities or incompatible mappings, explain the expected and observed behavior, offer compatible alternatives or access fixes and recheck corrections. Never save an invalid mapping. Before confirmation show scope, connection, workspace, source paths and **all** mappings, even obvious ones, with actual names, types and verification limits. Allow corrections.
