@@ -23,4 +23,8 @@ If a prerequisite is absent, explain why and offer to configure it before resumi
 
 ## Run setup
 
-Resolve scope and load [settings](references/settings.md) before discovery. Switch workspace only globally. Read [resources](references/resources.md) to resolve identities. For property or content mappings also read [validation](references/validation.md) before checking compatibility. Only setup-notion may persist settings. Follow the settings rules for confirmation, saving and verification, then return the outcome to the caller.
+Resolve scope and load [settings](references/settings.md) before discovery. Switch workspace only globally. Read [resources](references/resources.md) to resolve identities. For property or content mappings also read [validation](references/validation.md) before checking compatibility.
+
+When configuring Specs, identify optional management fields in scope by meaning and type in the live schema. Show actual names and types, clarify ambiguous matches and let the user confirm or decline each mapping before offering its creation behavior per [validation](references/validation.md#optional-management-on-creation). Skip this step when no candidates exist. Keep partial repairs limited to the requested changes.
+
+Only setup-notion may persist settings. Follow the settings rules for confirmation, saving and verification, then return the outcome to the caller.

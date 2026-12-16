@@ -9,7 +9,16 @@ For an enabled project link, verify `specs.properties.project` is a writable rel
 
 ## Optional management on creation
 
-During Specs setup offer per-property behavior for any management fields the team wants to configure. Show the choices and any fixed values in the setup summary. Leave other initial values intact. Use [settings](settings.md) to bind each behavior to its property.
+For each confirmed management mapping, offer all four modes individually. Recommend the following defaults by mapped meaning, regardless of the live name or mapping key. Respect explicit choices, including inherited ones. Offer the same modes for other fields such as Assignee or Sprint without imposing a default. Preserve other initial values unless configured.
+
+| Meaning | Recommended mode | Basis at creation |
+| --- | --- | --- |
+| Status | `suggest` | Initial status identified in the spec template or data source |
+| Category | `suggest` | Explain how the spec content supports the choice |
+| Priority | `suggest` | Explain how the described impact of the delivery supports the choice |
+| Deadline | `ask` | Ask directly for a date and allow leaving it empty |
+
+Use [settings](settings.md) to bind each chosen behavior to its property. Show each mapping with its behavior and any fixed value in the setup summary.
 
 - `preserve` leaves the initial value untouched.
 - `ask` requests a choice at creation.
