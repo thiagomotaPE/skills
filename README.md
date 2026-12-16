@@ -9,7 +9,9 @@ Use um agente que leia skills em `SKILL.md` e possa gravar arquivos privados no 
 - **Notion** deve identificar o workspace, consultar bases, esquemas, relações, modelos e páginas, criar páginas com o modelo nativo e editar seções preservando conteúdo incorporado.
 - **GitHub** deve ler issues, visibilidade e comentários. Para publicar o link de retorno, permita também comentar.
 
-Baixe ou clone este repositório. Copie as pastas [setup-notion](notion/setup-notion/) e [create-notion-spec](notion/create-notion-spec/) inteiras, lado a lado, para o diretório de skills reconhecido pelo agente. Cada pasta deve conter seu próprio `SKILL.md`. Recarregue as skills e confira se ambos os nomes aparecem. Se o agente usa um importador, importe cada pasta separadamente.
+Baixe ou clone este repositório. Copie as pastas [setup-notion](notion/setup-notion/) e [create-notion-spec](notion/create-notion-spec/) inteiras, lado a lado, para o diretório de skills do usuário reconhecido pelo agente. Inclua ambos os `SKILL.md` e [setup-notion/references](notion/setup-notion/references/). Não é necessário instalar um runtime. Se usar um importador, confira se a publicação consegue ler os arquivos Markdown da outra skill. Recarregue as skills e confira se ambos os nomes aparecem.
+
+Se faltar uma referência, reinstale as duas pastas da mesma versão, recarregue e repita o pedido. Apenas `setup-notion` salva configurações. Em outra sessão, com o mesmo perfil, peça uma prévia a partir de qualquer repositório para conferir o destino salvo.
 
 ## Configuração
 
