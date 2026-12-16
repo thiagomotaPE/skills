@@ -47,15 +47,27 @@ Only a confirmed zero allows proposing creation. Keep an uncertain earlier creat
 
 Show matching links and offer to compare, update or cancel. Stop on cancellation. With multiple distinct pages require an explicit page selection, including when new duplicates appear during rechecks. Never infer the target from the current project. For comparison show differences against the selected page and wait for an update request or cancellation. For updates retain management data, skip creation questions and reconcile differences before final approval.
 
+## Determine the layout for a new page
+
+Only for creation, read the selected source's live default before drafting and again before creating. Require affirmative evidence of a blank default or a specific native template belonging to this source. Never infer either from a previous ID, similar name, empty list, partial read or temporarily empty page. For a structured default inspect the current title, initial properties and full nested layout. Check connector support for applying the default and safely editing the intended areas.
+
+If the default is uncertain, inaccessible or unusable, stop creation. Show accessible resources and what failed. Distinguish temporary failure, denied access and deletion only when supported by evidence. Offer retry, access repair, a compatible connector, changing the default in Notion or partial setup to correct the destination. Never substitute a different template. Refresh the preview and obtain new approval if the default changes.
+
 ## Prepare the business spec for preview
 
-Use the effective setup-notion mapping and applicable layout. Combine the template's title prefix, if present, with the localized source title in `specs.properties.title` without repeating the prefix. Write for customers, product and engineering in the publication language. Route content by meaning to the available headings, including renamed sections.
+Use the effective setup-notion mapping. Write the title and business text for customers, product and engineering in the publication language.
+
+- **Confirmed blank default:** use the issue's order and hierarchy even when custom templates exist. Adapt its title, headings and text to the publication language. Never add sections or headings, including for unsectioned prose.
+- **Structured creation:** apply the template's title prefix exactly once to the localized title. Route content by meaning to existing areas, including renamed sections. Never add sections. Preserve headings verbatim, order, hierarchy, icons, formatting, lists, toggles, callouts, dividers, embedded blocks and linked views.
+- **Update:** use the selected page's layout and reconcile changes below.
 
 For free-form issues and to-spec output alike, explain who is affected, what changes for them and how decisions affect their work. Include only supported impacts, reasons and benefits. Keep technologies, constraints, implementation and testing decisions, exclusions and qualifications precise. Distinguish context from commitments. Where the layout allows, group equivalent stories by feature while preserving every actor, scenario, condition, boundary and exception.
 
-Never derive acceptance criteria from stories, rules or testing decisions. Include only criteria explicitly stated in the issue, in the matching area or in their original position for a blank default. Leave unsupported areas empty. Ask before relocating or omitting content without a matching area.
+In a structured creation, plan localized edits only on the new page. Leave the original template untouched. Replace only unmistakable examples and placeholders. With no source data, clear only recognized filler, leaving the area empty of new text and retaining permanent content. Brackets alone are insufficient evidence. Preserve doubtful text and ask what it means before editing.
 
-Before preview, compare the draft against the full source in both directions. Restore missing details, remove unsupported claims and flag gaps. Resolve contradictions with the user before proceeding.
+Never derive acceptance criteria from stories, rules or testing decisions. Include only criteria explicitly stated in the issue, in a corresponding area or in their original position for a blank default. For any content without a direct match, ask before moving or omitting it, even if another area seems plausible. For explicit criteria, ask which existing area corresponds or whether to omit them. Show agreed omissions separately in the preview.
+
+Before preview, compare the draft against the full source in both directions. Restore unintended omissions, remove unsupported claims and flag gaps. Resolve contradictions with the user before proceeding.
 
 ## Reconcile an existing spec
 
@@ -73,7 +85,7 @@ Show the complete proposal in the publication language:
 
 - Creation or update, source title and issue link, workspace, Specs destination and existing page link for updates.
 - All mapped properties with current names and proposed values, including the prefixed title, selected project relation, canonical issue URL, management values and preserved tasks.
-- Full proposed text under the configured headings in template order. Identify the related tasks area and embedded content to preserve.
+- Full proposed text in the applicable order and hierarchy. Identify the creation default when creating, and any task areas and embedded content to preserve.
 
 Invite approval, adjustments or cancellation. Stop on cancellation. Validate changes and show the entire revised preview after any adjustment. Require explicit approval of this exact final version before any publication. Choices, setup confirmation, agreement to consider an update and silence never count as approval.
 
@@ -93,11 +105,11 @@ Reread the same page including nested blocks. Check the approved changes and com
 
 ## Publish the approved creation
 
-Immediately repeat the issue URL lookup before creating. If a match appears, return to the existing page flow. If the connector cannot apply the native template or safely edit its sections, explain the missing capability and stop.
+Immediately repeat the issue URL lookup before creating. If a match appears, return to the existing page flow.
 
-Create one page in Specs using the current source default. Include the canonical issue URL in the creation request and retain the returned page ID and link. Allow for asynchronous template application. Re-read until the expected layout is present, pausing on timeout. Never rebuild the template or replace the page body.
+Create one page in Specs using the verified source default. Include the canonical issue URL in the creation request and retain the returned page ID and link. For a blank default, insert the approved issue structure on the new page. For a native template, allow for asynchronous application. Re-read until the expected layout is present, pausing on timeout. Never rebuild the template or replace the page body.
 
-Fill only the approved title, project relation, issue URL, configured management values and mapped section content. Preserve template formatting, icon, owner and status defaults, Tasks, related tasks section and embedded database. Verify the resulting page against the approved preview and preserved structure by reading it back. Return the verified page link even if GitHub sharing is skipped or fails.
+Apply only outstanding approved properties and content. Verify the resulting page against the approved preview and preserved structure by reading it back. Return the verified page link even if GitHub sharing is skipped or fails.
 
 ## Share the verified link after creation or update
 
