@@ -15,7 +15,9 @@ Support adding, updating or validating any subset of Workspace, Projetos and Spe
 
 - Workspace needs only its verified identity.
 - Projetos needs Workspace and the project source with its repository mapping.
-- Specs needs Workspace and a source with the two required properties in [validation](references/validation.md). Check Projetos only for a configured or requested project link.
+- Specs needs Workspace and a source with the two required properties in [validation](references/validation.md). Check Projetos only when the requested operation includes a configured or requested project link.
+
+For a partial mapping repair, verify the affected binding, its parents and dependencies only. Leave unrelated mappings unchecked and report that limited scope. Follow the recovery choices in validation and return the confirmed result or cancellation to the caller.
 
 If a prerequisite is absent, explain why and offer to configure it before resuming. Keep unrequested settings intact. When changing workspace or source, flag dependent modules for revalidation before use. Never infer their validity from a successful partial check.
 
