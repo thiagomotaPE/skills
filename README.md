@@ -39,11 +39,13 @@ Substitua os dados fictícios nos pedidos abaixo.
 | Dentro do repositório loja/app | Use create-notion-spec 17 |
 | Após o to-spec de Matt Pocock publicar uma única issue de spec na mesma conversa | Use create-notion-spec |
 
-O fluxo original de Matt Pocock permanece intacto. Se houver dúvida sobre a issue, forneça a URL. Issues escritas manualmente também funcionam.
+Issues escritas à mão funcionam mesmo sem seções. Em caso de dúvida, forneça a URL da issue. A skill relê o título e o corpo completos no GitHub e usa apenas critérios de aceite explícitos. Comentários, sub-issues e rascunhos não acrescentam requisitos. Peça ajustes de redação na prévia. Para mudar uma regra ou decisão, peça ao responsável que atualize a issue e avise a skill para reler a fonte.
 
 Confira o projeto encontrado pelo repositório da issue. Se necessário, escolha entre os projetos disponíveis. Na criação, escolha Categoria e Prioridade e informe o Prazo em DD/MM/AAAA ou deixe em branco. Status e Responsável vêm do modelo.
 
-Se já houver uma página com a URL da issue, revise as diferenças e decida cada conflito antes de atualizar. Os dados de gestão, comentários, tarefas e conteúdo manual adicional são preservados.
+A skill procura a URL completa da issue até a última página de resultados da fonte escolhida, mesmo que o título ou o Projeto tenha mudado. Outras fontes são independentes. Uma consulta interrompida ou incompleta bloqueia a criação. Se houver correspondências, confira os links e escolha comparar, atualizar ou cancelar. Em caso de duplicatas, indique a página desejada.
+
+Revise as diferenças e decida cada conflito antes de atualizar. Os dados de gestão, comentários, tarefas e conteúdo manual adicional são preservados.
 
 Revise a origem, o projeto, as propriedades e o conteúdo na prévia. Peça ajustes, cancele ou aprove explicitamente para gravar. Você receberá o link da página verificada. Em repositório privado, a skill comenta o link uma única vez. **Em repositório público, compartilhar o link exige autorização separada.**
 

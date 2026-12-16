@@ -17,15 +17,15 @@ For a requested retry of sharing alone after verified publication, go straight t
 
 - For a GitHub issue URL, use its repository and number, even outside the current checkout.
 - For a number (17 or #17), resolve the current checkout's GitHub repository.
-- With no argument, use only a published issue produced by to-spec in this conversation. Ignore related tasks and drafts.
+- With no argument, proceed only if to-spec published exactly one spec issue in this conversation. Ignore related tasks and drafts.
 
 If the reference or repository is missing or ambiguous, show known candidates and ask for a selection or full issue URL. Wait for clarification and resume with that reference.
 
-Read the current title and full body directly from GitHub on every invocation. Verify the result is an issue. If access fails or the result is incomplete, explain the blocker and request the missing access or corrected reference. Never substitute a conversation draft.
+Read the current title and full body directly from GitHub. Reject pull requests, including those returned by issue lookups. On every read, stop and explain the blocker if the type is uncertain, access fails or the result is incomplete. Only the current title and body define requirements. Never import them from comments, sub-issues, pull requests or drafts.
 
 Show the source title, canonical issue URL, owner/repository and key requirements to the user. Carry the title, body, URL and source repository forward together. Accept free-form issues and interpret sections by meaning.
 
-If the problem, intended behavior or a material rule is unclear, ask focused questions about those gaps and wait. Distinguish user clarifications from the official issue when presenting the result. Do not invent requirements or edit GitHub or Notion during intake.
+Flag gaps and ask about material ambiguities before proceeding. Throughout drafting and review, accept wording or interpretation changes that preserve meaning. For a new or changed requirement, rule or decision, pause until the responsible person records it in the issue. Reread the complete source and verify the change before resuming. Never edit the source issue yourself.
 
 If resuming an interrupted publication, follow the recovery instructions below before entering the normal preview flow.
 
@@ -39,26 +39,23 @@ During pre-write checks and recovery, repeat the reads and validation below with
 
 For a configured project link, compare the issue repository URL with the mapped Projetos repository field using setup-notion's normalization. Check all pages. Use a unique match automatically. For multiple matches show the candidates with links. For none offer accessible projects or ask for a project link. In both cases wait for explicit selection and verify membership in Projetos.
 
-Search all Specs by the canonical issue URL in the mapped issue field, across projects. Never interpret failed or incomplete reads as absence. Only zero matches allow creation. Otherwise show matching links and offer an update instead. Stop on refusal. Resolve multiple matches explicitly before proceeding. For updates retain management data, skip creation questions and reconcile differences before final approval.
+### Locate the publication
+
+On every lookup, query the mapped issue property for equality with the full canonical issue URL across the selected Specs source only, regardless of view, title or project. Follow all continuations, even after an empty batch or a match. If access fails, results are truncated or completeness is uncertain, report the blocker and pause even with partial matches.
+
+Only a confirmed zero allows proposing creation. Keep an uncertain earlier creation pending until non-creation is confirmed independently.
+
+Show matching links and offer to compare, update or cancel. Stop on cancellation. With multiple distinct pages require an explicit page selection, including when new duplicates appear during rechecks. Never infer the target from the current project. For comparison show differences against the selected page and wait for an update request or cancellation. For updates retain management data, skip creation questions and reconcile differences before final approval.
 
 ## Prepare the business spec for preview
 
 Use the effective setup-notion mapping and applicable layout. Combine the template's title prefix, if present, with the localized source title in `specs.properties.title` without repeating the prefix. Write for customers, product and engineering in the publication language. Route content by meaning to the available headings, including renamed sections.
 
-| Source | Key | Content |
-| --- | --- | --- |
-| Problem Statement | problem | Who is affected, what goes wrong and why it matters |
-| Solution | solution | Proposed behavior and expected benefit |
-| User Stories | stories | Group by feature. Merge equivalent stories while retaining every distinct actor, condition, scenario, boundary and exception |
-| Implementation Decisions | decisions | Explain each choice through its business consequences, keeping precise technical constraints |
-| Out of Scope | scope | Explicit exclusions and limits |
-| Further Notes | notes | Context and qualifications, separate from commitments |
+For free-form issues and to-spec output alike, explain who is affected, what changes for them and how decisions affect their work. Include only supported impacts, reasons and benefits. Keep technologies, constraints, implementation and testing decisions, exclusions and qualifications precise. Distinguish context from commitments. Where the layout allows, group equivalent stories by feature while preserving every actor, scenario, condition, boundary and exception.
 
-Leave unsupported optional content empty. Never turn missing information into a rule.
+Never derive acceptance criteria from stories, rules or testing decisions. Include only criteria explicitly stated in the issue, in the matching area or in their original position for a blank default. Leave unsupported areas empty. Ask before relocating or omitting content without a matching area.
 
-Derive observable acceptance criteria in `acceptance` from stories, business rules and Testing Decisions. State the conditions, action and expected result for each distinct behavior, including exceptions and boundary cases. Keep relevant test decisions and their purpose in `decisions`. Describe what users can verify in the criteria without prescribing test procedures.
-
-Before showing the draft in the preview, compare it with the full issue and identified clarifications in both directions. Restore omitted scenarios and limits, remove unsupported claims and check that every criterion follows from the source or an explicit clarification. Ask about unresolved contradictions before proceeding. Drafting makes no external changes.
+Before preview, compare the draft against the full source in both directions. Restore missing details, remove unsupported claims and flag gaps. Resolve contradictions with the user before proceeding.
 
 ## Reconcile an existing spec
 
