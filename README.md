@@ -37,6 +37,8 @@ Substitua os dados fictícios nos pedidos abaixo.
 | Dentro do repositório loja/app | Use create-notion-spec 17 |
 | Após o to-spec de Matt Pocock publicar uma única issue de spec na mesma conversa | Use create-notion-spec |
 
+Na criação, confira o padrão atual da fonte na prévia. Com página em branco confirmada, o texto segue a ordem e a hierarquia da issue. Com modelo estruturado, a skill mantém os cabeçalhos e a apresentação e substitui apenas exemplos e marcadores claros na nova página. Indique o que preservar em caso de dúvida e decida sobre trechos sem área correspondente. Se o padrão mudar após a aprovação, revise a nova prévia. A aplicação e a preservação visual foram tratadas em [cenários simulados](tests/19.md), sem escrita real.
+
 Issues escritas à mão funcionam mesmo sem seções. Em caso de dúvida, forneça a URL da issue. A skill relê o título e o corpo completos no GitHub e usa apenas critérios de aceite explícitos. Comentários, sub-issues e rascunhos não acrescentam requisitos. Peça ajustes de redação na prévia. Para mudar uma regra ou decisão, peça ao responsável que atualize a issue e avise a skill para reler a fonte.
 
 Confira o projeto encontrado pelo repositório da issue. Se necessário, escolha entre os projetos disponíveis. Na criação, escolha Categoria e Prioridade e informe o Prazo em DD/MM/AAAA ou deixe em branco. Status e Responsável vêm do modelo.
@@ -49,7 +51,8 @@ Revise a origem, o projeto, as propriedades e o conteúdo na prévia. Peça ajus
 
 ## Solução de problemas
 
-- **Configuração ausente ou incompatível** — Aceite o setup oferecido para retomar a mesma issue. Confira acessos, links, tipos e destino da relação. Se o modelo mudou, atualize o mapeamento de Specs no escopo correto e valide novamente.
+- **Configuração ausente ou incompatível** — Aceite o setup oferecido para retomar a mesma issue. Confira acessos, links, tipos e destino da relação.
+- **Padrão desconhecido ou indisponível** — Confira o padrão na fonte do Notion e se o conector consegue identificá-lo e aplicá-lo. A criação fica suspensa até a correção. Uma página temporariamente vazia pode estar carregando o modelo.
 - **Publicação interrompida** — Confira as etapas concluídas e peça para retomar na mesma conversa. Se necessário, forneça os links da issue e da página. Se a criação estiver incerta, confirme o resultado antes de repetir. Se só o comentário falhou, a skill verifica os comentários e retoma essa etapa sem regravar a página.
 
 Para experimentar sem usar dados reais, siga o [roteiro de verificação isolada](tests/9.md).
