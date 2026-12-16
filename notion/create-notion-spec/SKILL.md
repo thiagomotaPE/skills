@@ -45,7 +45,7 @@ On every lookup, query the mapped issue property for equality with the full cano
 
 Only a confirmed zero allows proposing creation. Keep an uncertain earlier creation pending until non-creation is confirmed independently.
 
-Show matching links and offer to compare, update or cancel. Stop on cancellation. With multiple distinct pages require an explicit page selection, including when new duplicates appear during rechecks. Never infer the target from the current project. For comparison show differences against the selected page and wait for an update request or cancellation. For updates retain management data, skip creation questions and reconcile differences before final approval.
+Show matching links and offer to compare, update or cancel. Stop on cancellation. With multiple distinct pages require an explicit page selection, including when new duplicates appear during rechecks. Never infer the target from the current project. For comparison show differences against the selected page and wait for an update request or cancellation. For both comparison and update, skip creation questions and exclude management data from edits, even when empty. Reconcile differences before final update approval.
 
 ### Resolve a configured project after lookup
 
@@ -85,7 +85,11 @@ For updates, treat uncertain authorship as a possible manual edit. Ask separatel
 
 ## Collect creation choices and request approval
 
-For creation only, follow the [management behaviors](../setup-notion/references/validation.md) for enabled fields. Show initial values before choices, distinguishing empty from unknown. Resolve unknowns before overriding defaults. For ask and suggest, offer to keep the initial value, choose a valid alternative or clear it if allowed. Use shared list rules and wait for explicit choices. Preserve all unconfigured defaults. Show initial and proposed values together in the preview and leave preserved fields out of writes.
+For creation only, resolve each management field after overlaying repository settings on global settings. Skip absent, unmapped, disabled or omitted fields. Follow any valid explicit behavior. Route incompatible mappings or behaviors through shared recovery before continuing.
+
+Apply the [management defaults](../setup-notion/references/validation.md#optional-management-on-creation) to each active mapping with no effective behavior, including older configurations. Use the confirmed meaning of the mapping. Keep initial values for other mappings without behavior. These defaults apply only to this run and require no setup.
+
+Show initial values before choices, distinguishing empty from unknown. Resolve unknowns before overriding defaults. For ask and suggest, offer to keep the initial value, choose a valid alternative or clear it if allowed. Use shared list rules and wait for explicit choices. Show initial and proposed values together in the preview and leave preserved fields out of writes.
 
 Show the complete proposal in the publication language:
 
