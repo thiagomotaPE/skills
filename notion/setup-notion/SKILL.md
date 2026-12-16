@@ -21,4 +21,4 @@ If a prerequisite is absent, explain why and offer to configure it before resumi
 
 ## Run setup
 
-Read [settings](references/settings.md) for the requested scope and [resources](references/resources.md) to resolve identities. For property or content mappings also read [validation](references/validation.md) before checking compatibility. Only setup-notion may persist settings. Follow the settings rules for confirmation, saving and verification, then return the outcome to the caller.
+Resolve scope and load [settings](references/settings.md) before discovery. Switch workspace only globally. Read [resources](references/resources.md) to resolve identities. For property or content mappings also read [validation](references/validation.md) before checking compatibility. Only setup-notion may persist settings. Follow the settings rules for confirmation, saving and verification, then return the outcome to the caller.
