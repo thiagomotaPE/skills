@@ -8,10 +8,13 @@ A prévia e a publicação seguem o idioma da conversa. Peça “publique em fra
 
 ## Instalação
 
-Use um agente que leia skills em `SKILL.md` com acesso ao diretório do usuário para salvar configurações entre sessões. Autentique os conectores pelo próprio agente e confira os acessos.
+Use um agente que leia skills em `SKILL.md` e autentique os conectores pelo próprio agente. A gravação no diretório do usuário permite reutilizar configurações entre sessões. Sem ela, confirme uma configuração temporária para a conversa atual.
 
-- **Notion** deve identificar o workspace, consultar bases, esquemas, relações, modelos e páginas, criar páginas com o modelo nativo e editar seções preservando conteúdo incorporado.
-- **GitHub** deve ler issues, visibilidade e comentários. Para publicar o link de retorno, permita também comentar.
+- **Setup** requer leitura do workspace e dos recursos escolhidos no Notion. Para Specs, confira a fonte, o esquema, o título gravável e a propriedade gravável que aceita consulta pela URL completa da issue. Verifique a relação com Projetos apenas se usar o vínculo.
+- **Prévia** requer leitura da issue no GitHub e consulta completa pela URL na fonte. Para criar, identifique o padrão atual. Para atualizar, leia a página publicada e seus blocos aninhados.
+- **Criação** requer gravar a URL junto com a nova página. Com padrão em branco confirmado, insira a estrutura da issue. Com padrão estruturado, o conector deve ler e aplicar o modelo nativo.
+- **Edição** exige alterações localizadas que preservem conteúdo incorporado. Releia a página para verificar o resultado. A atualização independe do modelo atual.
+- **Compartilhamento** requer consultar a visibilidade do repositório e todos os comentários da issue no GitHub. Para publicar o link de retorno, permita também comentar.
 
 Baixe ou clone este repositório. Copie as pastas [setup-notion](notion/setup-notion/) e [create-notion-spec](notion/create-notion-spec/) inteiras, lado a lado, para o diretório de skills do usuário reconhecido pelo agente. Inclua ambos os `SKILL.md` e [setup-notion/references](notion/setup-notion/references/). Não é necessário instalar um runtime. Se usar um importador, confira se a publicação consegue ler os arquivos Markdown da outra skill. Recarregue as skills e confira se ambos os nomes aparecem.
 

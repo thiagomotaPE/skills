@@ -71,7 +71,7 @@ For free-form issues and to-spec output alike, explain who is affected, what cha
 
 In a structured creation, plan localized edits only on the new page. Leave the original template untouched. Replace only unmistakable examples and placeholders. With no source data, clear only recognized filler, leaving the area empty of new text and retaining permanent content. Brackets alone are insufficient evidence. Preserve doubtful text and ask what it means before editing.
 
-Never derive acceptance criteria from stories, rules or testing decisions. Include only criteria explicitly stated in the issue, in a corresponding area or in their original position for a blank default. For any content without a direct match, ask before moving or omitting it, even if another area seems plausible. For explicit criteria, ask which existing area corresponds or whether to omit them. Show agreed omissions separately in the preview.
+Never derive acceptance criteria from stories, rules or testing decisions. Include only criteria explicitly stated in the issue. With a blank default, keep them in their original position without asking. In a template or existing page, place them in the corresponding area. Only if no match is clear, ask which existing area corresponds or whether to omit them. Likewise, ask before moving or omitting other unmatched content, even if another area seems plausible. Show agreed omissions separately in the preview.
 
 Before preview, compare the draft against the full source in both directions. Restore unintended omissions, remove unsupported claims and flag gaps. Resolve contradictions with the user before proceeding.
 
@@ -93,7 +93,7 @@ Show the complete proposal in the publication language:
 - Title and canonical issue URL under their current property names. Include any applicable prefix, project link, management values and other active mappings, showing what changes and what stays.
 - Full proposed text in the applicable order and hierarchy. Identify the creation default when creating, and any task areas and embedded content to preserve.
 
-Invite approval, adjustments or cancellation. Stop on cancellation. Validate changes and show the entire revised preview after any adjustment. Require explicit approval of this exact final version before any publication. Choices, setup confirmation, agreement to consider an update and silence never count as approval.
+Follow [shared authorization](../setup-notion/references/interaction.md#authorization) for every complete preview, including revisions. Require explicit approval of the final preview before publication.
 
 ## Recheck before writing
 
@@ -125,7 +125,7 @@ Reread the entire page by ID. Verify its source, issue URL, approved properties,
 
 Return the verified page link to the user regardless of sharing outcome. Never change permissions. Check the source repository's current visibility and read all issue comments, following every continuation even after an empty batch. If visibility is neither confirmed private nor public, or reads are incomplete, explain why sharing remains pending and do not post.
 
-Compare the page ID in each Notion link with the verified ID, ignoring UUID case, hyphens, title slugs, query strings and fragments. If already linked by anyone, report it and stop.
+Resolve the page each Notion link opens before ignoring unrelated parameters and fragments. For a database view link with `?p=<page-id>`, use `p` as the page ID instead of the database or view ID. Compare with the verified page ID ignoring UUID case, hyphens and title slugs. If anyone already linked the page, report it and stop. If a link could point to the page but its target remains uncertain, leave sharing pending.
 
 For a private repository, post automatically. For a public repository, require separate explicit authorization to share this link publicly on this issue. Preview approval alone is insufficient. On refusal or silence leave GitHub unchanged. After waiting for authorization, repeat the visibility and comment checks before posting.
 
