@@ -61,9 +61,11 @@ Before preview, compare the draft against the full source in both directions. Re
 
 ## Reconcile an existing spec
 
-For updates, read the selected page and its full nested content. Compare the current title, project and mapped sections with the draft. Show current and proposed values side by side, including additions, removals and implications for related criteria. Keep management properties and manual additions intact. Never copy edits back to the source issue.
+For comparison or update, use the selected page as the layout even if the creation default changed or is inaccessible. Before drafting, read its properties and all nested blocks through the last page of each child list. Pause on incomplete reads. Keep the page's headings, order, hierarchy and formatting. Identify editable areas by meaning and retain block identities, comments, anchors and dynamic elements for verification.
 
-Ask separately for each change that could overwrite a contribution or whose origin is uncertain. Without reliable history treat divergent existing text as uncertain. Offer to keep the current value, accept the proposal or supply revised wording. Wait for each decision or cancellation. Apply each choice consistently across affected passages in the preview, flag departures from GitHub and resolve any remaining conflicts before requesting approval.
+Compare the title, configured project and content with the issue-based proposal. Show additions, changes and removals side by side with their locations. For comparison alone, wait here. Preserve management data and manual additions.
+
+For updates, treat uncertain authorship as a possible manual edit. Ask separately for each conflict whether to keep the current value, replace it with the proposal or adjust it. Wait for the decision or cancellation. Reflect each choice in related passages, including existing criteria, without overriding other contributions. Resolve resulting conflicts individually. Highlight differences retained against GitHub in the full preview. Never copy changes back to the issue.
 
 ## Collect creation choices and request approval
 
@@ -83,11 +85,13 @@ Immediately before creating, updating or resuming page edits, reread the issue t
 
 ## Publish the approved update
 
-Never fall back to creation.
+Never fall back to creation, reapply a template or replace the page body.
 
-Edit only approved differences in the title, project relation and mapped blocks in place on that page ID. Skip unchanged values. Preserve management data, comments and their anchors, manual additions, formatting, Tasks, related tasks and embedded content. Never reapply the template. Stop and explain if safe targeted edits are unavailable.
+If no relevant differences remain after review, report that the page is unchanged and return its verified link. Skip all page writes and edit capability checks. Resume any pending sharing separately.
 
-Read back the same page to verify the reconciled preview and preserved content. Return its link and proceed to sharing.
+Before the first write, confirm that every proposed edit can be made in place without disturbing preserved content, including comment anchors inside edited blocks. If safe targeted editing is unavailable or uncertain, explain the missing capability and stop. Apply only approved changes to the title, configured project relation and identified content on the selected page ID. Skip unchanged values.
+
+Reread the same page including nested blocks. Check the approved changes and compare management data, retained contributions, comments and anchors, layout, tasks, linked views and embeds against the pre-edit state. If anything differs unexpectedly or cannot be verified, report the discrepancy or uncertainty and pause before sharing. Otherwise return the verified link and proceed to sharing.
 
 ## Publish the approved creation
 

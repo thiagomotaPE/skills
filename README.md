@@ -45,7 +45,9 @@ Confira o projeto encontrado pelo repositório da issue. Se necessário, escolha
 
 A skill procura a URL completa da issue até a última página de resultados da fonte escolhida, mesmo que o título ou o Projeto tenha mudado. Outras fontes são independentes. Uma consulta interrompida ou incompleta bloqueia a criação. Se houver correspondências, confira os links e escolha comparar, atualizar ou cancelar. Em caso de duplicatas, indique a página desejada.
 
-Revise as diferenças e decida cada conflito antes de atualizar. Os dados de gestão, comentários, tarefas e conteúdo manual adicional são preservados.
+Na atualização, vale a estrutura da página publicada, mesmo que o modelo atual esteja inacessível. Para cada conflito, inclusive dentro de blocos aninhados, escolha manter, substituir ou ajustar o trecho. A prévia destaca o que continuará diferente da issue.
+
+Após aprovação, a skill altera apenas os trechos e propriedades autorizados e confere o resultado. Preserva dados de gestão, contribuições mantidas, comentários e suas âncoras, tarefas e visualizações vinculadas. Se faltar edição localizada segura, a atualização para antes de gravar. Sem mudanças relevantes, a página fica intacta.
 
 Revise a origem, o projeto, as propriedades e o conteúdo na prévia. Peça ajustes, cancele ou aprove explicitamente para gravar. Você receberá o link da página verificada. Em repositório privado, a skill comenta o link uma única vez. **Em repositório público, compartilhar o link exige autorização separada.**
 
