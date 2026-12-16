@@ -37,7 +37,7 @@ Substitua os dados fictícios nos pedidos abaixo.
 | Dentro do repositório loja/app | Use create-notion-spec 17 |
 | Após o to-spec de Matt Pocock publicar uma única issue de spec na mesma conversa | Use create-notion-spec |
 
-O fluxo original de Matt Pocock permanece intacto. Se houver dúvida sobre a issue, forneça a URL. Issues escritas manualmente também funcionam.
+Issues escritas à mão funcionam mesmo sem seções. Em caso de dúvida, forneça a URL da issue. A skill relê o título e o corpo completos no GitHub e usa apenas critérios de aceite explícitos. Comentários, sub-issues e rascunhos não acrescentam requisitos. Peça ajustes de redação na prévia. Para mudar uma regra ou decisão, peça ao responsável que atualize a issue e avise a skill para reler a fonte.
 
 Confira o projeto encontrado pelo repositório da issue. Se necessário, escolha entre os projetos disponíveis. Na criação, escolha Categoria e Prioridade e informe o Prazo em DD/MM/AAAA ou deixe em branco. Status e Responsável vêm do modelo.
 
