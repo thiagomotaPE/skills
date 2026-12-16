@@ -15,7 +15,11 @@ Se faltar uma referência, reinstale as duas pastas da mesma versão, recarregue
 
 ## Configuração
 
-Peça ao agente “Use setup-notion para configurar todos os módulos no escopo global”. Escolha o workspace e forneça os links das bases existentes de Projetos e Specs e do modelo nativo de Specs. Confira os campos e as seções antes de confirmar. Em Projetos, Repositorio deve identificar a URL do repositório. Em Specs, Projeto deve apontar para Projetos e Issue Github deve aceitar uma URL. Os nomes podem ser adaptados.
+Peça “Use setup-notion para configurar o Notion no escopo global”. Por padrão, configure o workspace e Specs. Informe nomes ou links se quiser. Para bases homônimas, confira os caminhos e as propriedades. Se houver várias fontes, escolha a que receberá as specs. Uma visualização pode mostrar apenas parte da fonte.
+
+Bastam um título gravável e uma propriedade de URL ou texto que permita gravar e consultar a URL completa da issue. Um link no corpo não basta. Confira todos os mapeamentos antes de confirmar. Projetos é opcional e requer uma relação com a fonte correta e um campo que identifique o repositório.
+
+Na verificação de leitura, o conector identificou o workspace, a relação e o padrão estruturado da fonte. O esquema mostrou nomes e tipos sem IDs individuais. A contagem SQL pela URL completa da issue, usando o nome da propriedade, retornou zero correspondências. Não foram verificadas permissões de escrita, gravação por nome nem a representação de um padrão em branco. Veja também os [cenários simulados](tests/2.md).
 
 A configuração global fica em `~/.config/notion-skills/config.json`. Em um repositório, peça “Use setup-notion para trocar apenas o modelo de Specs neste repositório”. Para `loja/app`, os ajustes ficam em `~/.config/notion-skills/repos/github.com/loja/app.json` e prevalecem somente nas chaves definidas. Mantenha esses arquivos privados e sem credenciais. Peça “Use setup-notion para validar Specs” para conferir o resultado sem gravar alterações.
 

@@ -8,11 +8,9 @@ For changes, clarify global or repository scope before validation if unspecified
 
 Use UTF-8 JSON with up to three top-level objects. Store only these settings:
 
-- `workspace.id` holds the connector's stable workspace ID.
-- `projects.sourceId`, `specs.sourceId` and `specs.templateId` hold the resolved IDs.
-- `projects.properties` and `specs.properties` map the keys in [validation](validation.md) to property IDs.
-- `specs.sections` maps keys to exact heading text.
+- `workspace`, `projects.source` and `specs.source` hold verified references such as `{"id":"..."}` or a unique canonical resource URL or path when no usable ID exists.
+- `projects.properties` and `specs.properties` map the keys in [validation](validation.md) to references such as `{"id":"..."}` or `{"name":"Ticket link","type":"url"}` within the source. Replace each reference as a unit.
 
-Keep both files private, outside skill distributions and version control. Exclude credentials, personal data, content, raw links and snapshots of options or defaults.
+Keep both files private, outside skill distributions and version control. Exclude credentials, personal data, content, unneeded links and snapshots of options or defaults.
 
 Show the destination, selected resources and mappings. For validation only, report findings without writing. For setup, confirm the proposed settings, then save locally and read back to verify. Report the path and outcome. If persistence fails, identify what remains unsaved and preserve previous settings.
