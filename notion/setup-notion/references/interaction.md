@@ -4,6 +4,8 @@
 
 Start at Q1 for each new operation. Number new questions consecutively. Ask only unresolved questions, up to three independent ones per round. Wait for prerequisites before asking dependent questions. Ask complex decisions individually.
 
+The only exception to the three-question limit is a new business spec. Before preview, ask all pending Status, Category, Priority and Deadline questions together in one dedicated round. Keep the same numbering sequence. Ask about any other fields separately under the usual limit.
+
 Give brief context, label real alternatives with lowercase letters and explain their consequences. Recommend a choice only when evidence supports it and say why. For long lists, show a useful subset and offer more results, search and direct input. Validate selections against the actual destination, including typed values and links.
 
 Accept free text, answers by identifier (e.g. `Q2 b`) and unambiguous letters. Keep valid explicit choices. Group acceptance applies only to remaining recommendations in the current round. Repeat only unresolved questions with their original numbers, clarifying ambiguous or invalid input.

@@ -89,7 +89,11 @@ For creation only, resolve each management field after overlaying repository set
 
 Apply the [management defaults](../setup-notion/references/validation.md#optional-management-on-creation) to each active mapping with no effective behavior, including older configurations. Use the confirmed meaning of the mapping. Keep initial values for other mappings without behavior. These defaults apply only to this run and require no setup.
 
-Show initial values before choices, distinguishing empty from unknown. Resolve unknowns before overriding defaults. For ask and suggest, offer to keep the initial value, choose a valid alternative or clear it if allowed. Use shared list rules and wait for explicit choices. Show initial and proposed values together in the preview and leave preserved fields out of writes.
+Show initial values before choices, distinguishing empty from unknown. Resolve unknowns before overriding defaults. For ask and suggest, offer to keep the initial value, choose a valid alternative or clear it if allowed. Treat keep and clear as actions, never as option names.
+
+Use the shared creation round and list rules. For each option field, show and accept only its own verified current options, including typed answers. If verification fails, use shared mapping recovery. Explain each suggestion using the evidence in the defaults table and require explicit confirmation. Without sufficient evidence, show available choices and ask without recommending. Group acceptance leaves all unanswered direct questions pending, including a request for a date or no deadline. Validate dates and clarify ambiguity before preview.
+
+Show initial and proposed values together in the preview and leave preserved fields out of writes.
 
 Show the complete proposal in the publication language:
 
@@ -101,7 +105,7 @@ Follow [shared authorization](../setup-notion/references/interaction.md#authoriz
 
 ## Recheck before writing
 
-Immediately before creation and each batch of page edits, including after a wait or interruption, reread the issue title and body and repeat destination validation. Compare the destination, active properties, options, links, applicable layout and full proposed content with the approved version. Account for verified progress. Check the live default before creation and the actual page once created. Pause on incompatibility. For any material change, including publication language, refresh affected choices, reconcile differences and obtain fresh approval of the complete preview before repeating these checks.
+Immediately before creation and each batch of page edits, including after a wait or interruption, reread the issue title and body and repeat destination validation. Compare the destination, active properties, options, links, applicable layout and full proposed content with the approved version. Account for verified progress. Check the live default before creation and the actual page once created. If a selected option disappeared, stop before writing. Never substitute another option. Reopen only the affected choice under its original number or use shared recovery for an invalid fixed value. Pause on incompatibility. For any material change, including publication language, refresh affected choices, reconcile differences and obtain fresh approval of the complete preview before repeating these checks.
 
 ## Publish the approved update
 

@@ -50,7 +50,9 @@ Se configurar Projetos, a skill compara o repositório da issue com os endereço
 
 A gestão é opcional. No setup, escolha por propriedade se deseja preservar o valor inicial, responder na criação, revisar uma sugestão ou usar um valor fixo.
 
-Para campos mapeados sem comportamento definido, a criação sugere o Status inicial, a Categoria pelo conteúdo e a Prioridade pelo impacto. Para Prazo, informe uma data ou escolha deixar em branco. Os demais campos sem comportamento mantêm o valor inicial. Esses padrões valem também para mapeamentos antigos, dispensam novo setup e não alteram suas configurações. Confira os valores iniciais e as mudanças na prévia. Se uma opção fixa desaparecer, corrija a configuração, desative o campo ou omita-o nessa execução quando possível.
+Para campos mapeados sem comportamento definido, a criação sugere o Status inicial, a Categoria pelo conteúdo e a Prioridade pelo impacto. Para Prazo, informe uma data ou escolha deixar em branco. Os demais campos sem comportamento mantêm o valor inicial. Esses padrões valem também para mapeamentos antigos, dispensam novo setup e não alteram suas configurações.
+
+As perguntas pendentes desses quatro campos vêm juntas. Só aparecem opções atuais de cada propriedade. Sem evidência para uma sugestão, escolha diretamente. Aceitar as sugestões não responde à pergunta de Prazo. Confira os valores iniciais e as mudanças na prévia e aprove a publicação separadamente. Se uma opção fixa desaparecer, corrija a configuração, desative o campo ou omita-o nessa execução quando possível.
 
 A skill procura a URL completa da issue até a última página de resultados da fonte escolhida, mesmo que o título ou o Projeto tenha mudado. Outras fontes são independentes. Uma consulta interrompida ou incompleta bloqueia a criação. Se houver correspondências, confira os links e escolha comparar, atualizar ou cancelar. Em caso de duplicatas, indique a página desejada.
 
