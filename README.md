@@ -59,6 +59,7 @@ Revise a origem, o projeto, as propriedades e o conteúdo na prévia. Peça ajus
 
 - **Configuração ausente ou incompatível** — Aceite o setup oferecido para retomar a mesma issue. Confira acessos, links, tipos e destino da relação.
 - **Padrão desconhecido ou indisponível** — Confira o padrão na fonte do Notion e se o conector consegue identificá-lo e aplicá-lo. A criação fica suspensa até a correção. Uma página temporariamente vazia pode estar carregando o modelo.
-- **Publicação interrompida** — Confira as etapas concluídas e peça para retomar na mesma conversa. Se necessário, forneça os links da issue e da página. Se a criação estiver incerta, confirme o resultado antes de repetir. Se só o comentário falhou, a skill verifica os comentários e retoma essa etapa sem regravar a página.
+- **Publicação interrompida** — Se o modelo demorar, a skill pausa e informa o link conhecido. Peça para retomar e forneça os links da issue e da página se necessário. A skill confere a mesma página e completa apenas o que falta. Mudanças materiais, inclusive de idioma, ou falta da prévia aprovada exigem nova aprovação. Se só o comentário falhou, a skill verifica os comentários e retoma essa etapa sem regravar a página.
+- **Resposta de criação perdida** — Uma busca vazia pode refletir atraso. Aguarde a identificação segura da página ou evidência independente de que a criação falhou antes de tentar novamente. Os [cenários de publicação](tests/7.md) usam simulações. A escrita da URL na criação, a aplicação assíncrona e a edição localizada ainda precisam de validação no conector em ambiente isolado com autorização específica.
 
 Para experimentar sem usar dados reais, siga o [roteiro de verificação isolada](tests/9.md).

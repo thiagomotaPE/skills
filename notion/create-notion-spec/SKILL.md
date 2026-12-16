@@ -90,14 +90,14 @@ For creation only, follow the [management behaviors](../setup-notion/references/
 Show the complete proposal in the publication language:
 
 - Creation or update, source title and issue link, workspace, Specs destination and existing page link for updates.
-- All mapped properties with current names and proposed values, including the prefixed title, selected project relation, canonical issue URL, management values and preserved tasks.
+- Title and canonical issue URL under their current property names. Include any applicable prefix, project link, management values and other active mappings, showing what changes and what stays.
 - Full proposed text in the applicable order and hierarchy. Identify the creation default when creating, and any task areas and embedded content to preserve.
 
 Invite approval, adjustments or cancellation. Stop on cancellation. Validate changes and show the entire revised preview after any adjustment. Require explicit approval of this exact final version before any publication. Choices, setup confirmation, agreement to consider an update and silence never count as approval.
 
 ## Recheck before writing
 
-Immediately before creating, updating or resuming page edits, reread the issue title and body and repeat destination validation. Check applicable schemas, project link, creation default, options, approved choices and any existing page against the reviewed state. Stop on incompatibility. For material changes refresh affected choices and decisions, reconcile existing content and obtain fresh approval of the complete preview before repeating these checks. Follow only the approved operation.
+Immediately before creation and each batch of page edits, including after a wait or interruption, reread the issue title and body and repeat destination validation. Compare the destination, active properties, options, links, applicable layout and full proposed content with the approved version. Account for verified progress. Check the live default before creation and the actual page once created. Pause on incompatibility. For any material change, including publication language, refresh affected choices, reconcile differences and obtain fresh approval of the complete preview before repeating these checks.
 
 ## Publish the approved update
 
@@ -111,11 +111,15 @@ Reread the same page including nested blocks. Check the approved changes and com
 
 ## Publish the approved creation
 
-Immediately repeat the issue URL lookup before creating. If a match appears, return to the existing page flow.
+Immediately repeat the full issue URL lookup before creating. If a match appears, discard creation approval and return to existing page review.
 
-Create one page in Specs using the verified source default. Include the canonical issue URL in the creation request and retain the returned page ID and link. For a blank default, insert the approved issue structure on the new page. For a native template, allow for asynchronous application. Re-read until the expected layout is present, pausing on timeout. Never rebuild the template or replace the page body.
+Require support for setting the mapped issue property to the canonical URL in the same request that creates one page with the verified default. Retain the returned ID and link in the conversation. If the outcome is uncertain, go to recovery.
 
-Apply only outstanding approved properties and content. Verify the resulting page against the approved preview and preserved structure by reading it back. Return the verified page link even if GitHub sharing is skipped or fails.
+For asynchronous application, check available status and reread the page at increasing intervals (for example after 2, 5, 10 and 20 seconds). Even after a success signal, require the expected properties and full nested structure before editing. If still incomplete at the limit, pause for recovery with the page link. Never rebuild or reapply a template.
+
+After the pre-write checks, apply only outstanding approved property changes and localized edits. For a confirmed blank default, insert the approved issue structure. Stop if safe edits are unavailable. Never replace the page body.
+
+Reread the entire page by ID. Verify its source, issue URL, approved properties, links and ordered text, plus preserved defaults, presentation, nested blocks, tasks and views. On discrepancies or incomplete verification report the result and pause before sharing. Return the verified page link even if GitHub sharing is skipped or fails.
 
 ## Share the verified link after creation or update
 
@@ -125,13 +129,13 @@ For a private repository, add one short comment in the publication language link
 
 ## Resume interrupted publication
 
-On partial failure report confirmed steps, known issue and page links, the failed or uncertain operation and pending work. On a request to resume, use confirmed results from the conversation or user and fresh connector reads before repeating any write.
+On a pause, failure or lost response, report confirmed, failed, uncertain and pending steps with all known issue and page links. On a request to resume, reconstruct progress from the conversation, user confirmations, current issue and fresh connector reads. Never retry an uncertain write blindly.
 
 - If only sharing remains after verified publication, go directly to sharing with the confirmed issue and page links. Skip drafting, destination setup, approval and all Notion writes. Recheck visibility, authorization and comments even after a lost response.
 
 For any interrupted creation or update:
 
-1. Repeat source intake and destination validation, including effective settings, applicable live schemas, creation default for pending creation, configured project and URL search. Verify the original page by ID and issue URL. Never switch pages or create a replacement. If creation was uncertain, an empty search cannot prove failure. Wait for confirmation. Only confirmed non-creation allows restarting the creation flow.
-2. For partial creation wait for template application. Read the entire page including nested content. Compare the current source, destination and remaining edits with the approved preview, accounting for confirmed writes. Preserve completed work and later contributions.
+1. Revalidate the original destination and repeat the complete issue URL lookup. Require the same source, issue URL and any known page ID. If the creation response was lost without an ID, establish the original page from verified matches and user confirmation before adopting its ID and link. Pause on uncertain identity or mismatched IDs. Never switch pages. Even repeated empty results cannot rule out creation. Restart creation only with independent evidence that it failed without creating a page, then repeat all creation checks.
+2. For partial creation use the bounded application checks above against the expected layout. Read the entire page including nested content. Compare each approved change with the live result. Count matching writes as done even after a lost response. Pause if a write could still be in flight. Preserve completed work and later contributions.
 3. If approval or its exact preview is unavailable, anything material changed or authorship is unclear, rebuild the proposal, reconcile each conflict and obtain explicit approval of a fresh complete preview. Keep existing management data. For partial creation validate remaining creation choices again.
 4. Apply the pre-write checks above, then resume only outstanding approved edits on that ID using the original operation's preservation rules. Only fill untouched placeholders or fields unless a replacement was specifically reconciled and approved. Never reapply the template. Verify the complete page before sharing.
