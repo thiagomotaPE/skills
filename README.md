@@ -1,6 +1,10 @@
 ﻿# Specs do GitHub no Notion
 
-Use `setup-notion` para configurar o destino e `create-notion-spec` para publicar uma spec de negócio em português brasileiro. O título e o corpo atuais da issue são a referência oficial. Cada publicação é manual.
+Use `setup-notion` para configurar o destino e `create-notion-spec` para publicar uma spec de negócio. O título e o corpo atuais da issue são a referência oficial. Cada publicação é manual.
+
+As perguntas seguem de Q1 em diante, inclusive ao passar pelo setup parcial. Responda em texto livre, por letra quando inequívoca ou por identificador, como `Q2 b`. Você pode responder em partes, pedir mais opções, buscar ou informar um valor para validação. Aceitar sugestões em grupo vale só para a rodada atual. Confirme, ajuste ou cancele a configuração e a publicação separadamente.
+
+A prévia e a publicação seguem o idioma da conversa. Peça “publique em francês” para revisar o texto em francês e continuar a conversa em português. A escolha vale só para essa operação.
 
 ## Instalação
 
