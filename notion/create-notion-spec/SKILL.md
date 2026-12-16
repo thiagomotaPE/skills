@@ -123,15 +123,19 @@ Reread the entire page by ID. Verify its source, issue URL, approved properties,
 
 ## Share the verified link after creation or update
 
-Check the source repository's current visibility and read all issue comments before posting. If any already links to the same Notion page (compare page IDs across URL variants), report it and skip posting. Stop sharing on unknown visibility or incomplete reads.
+Return the verified page link to the user regardless of sharing outcome. Never change permissions. Check the source repository's current visibility and read all issue comments, following every continuation even after an empty batch. If visibility is neither confirmed private nor public, or reads are incomplete, explain why sharing remains pending and do not post.
 
-For a private repository, add one short comment in the publication language linking to the page. For a public repository, first ask explicitly whether to share this link publicly on this issue. Preview approval alone does not authorize sharing. On refusal or silence leave GitHub unchanged. Never change page permissions.
+Compare the page ID in each Notion link with the verified ID, ignoring UUID case, hyphens, title slugs, query strings and fragments. If already linked by anyone, report it and stop.
+
+For a private repository, post automatically. For a public repository, require separate explicit authorization to share this link publicly on this issue. Preview approval alone is insufficient. On refusal or silence leave GitHub unchanged. After waiting for authorization, repeat the visibility and comment checks before posting.
+
+Post one short comment in the publication language with the verified link. Report success, failure or uncertainty separately from publication. On failure or lost response leave sharing pending for recovery.
 
 ## Resume interrupted publication
 
 On a pause, failure or lost response, report confirmed, failed, uncertain and pending steps with all known issue and page links. On a request to resume, reconstruct progress from the conversation, user confirmations, current issue and fresh connector reads. Never retry an uncertain write blindly.
 
-- If only sharing remains after verified publication, go directly to sharing with the confirmed issue and page links. Skip drafting, destination setup, approval and all Notion writes. Recheck visibility, authorization and comments even after a lost response.
+- If only sharing remains after verified publication, reread the original issue and page by their confirmed links. Verify the page ID and its recorded issue property against the canonical issue URL. Pause on mismatch or uncertainty. Skip setup, drafting, preview approval and all Notion writes. Resume sharing in the original publication language, rechecking visibility, public authorization and all comments even after a lost response. If an earlier send may still be in flight, wait for its outcome before retrying.
 
 For any interrupted creation or update:
 
