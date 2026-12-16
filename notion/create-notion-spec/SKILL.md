@@ -33,17 +33,17 @@ If resuming an interrupted publication, follow the recovery instructions below b
 
 Keep GitHub and Notion read-only through preview approval. Before destination checks for creation, update or resumed edits, read [settings](../setup-notion/references/settings.md), [resources](../setup-notion/references/resources.md) and [validation](../setup-notion/references/validation.md). Skip these for sharing alone. Never write settings. Delegate configuration changes to setup-notion.
 
-Reload effective settings for the **issue repository** and inspect both live schemas and the native template. Use current names by property ID, options, prefix, defaults and layout. If settings are missing or incompatible, explain the gap and offer setup-notion for the affected modules. After setup, resume with the same issue URL and repeat the reads and checks. Stop if unresolved.
+Reload effective settings for the **issue repository** and validate the required Specs properties against the live source. Check optional mappings only when used. Throughout preview, writing and recovery, skip project steps without a configured link and omit absent management fields or task areas. Inspect the source's current default for creation and the existing page for updates. If settings are missing or incompatible, explain the gap and offer setup-notion for the affected modules. After setup, resume with the same issue URL and repeat the reads and checks. Stop if unresolved.
 
 During pre-write checks and recovery, repeat the reads and validation below without restarting operation selection. Retain confirmed selections while valid. For an existing target verify that the URL lookup still identifies the selected page. Pause on uncertain identity.
 
-Compare the issue repository URL with the mapped Projetos repository field using setup-notion's normalization. Check all pages. Use a unique match automatically. For multiple matches show the candidates with links. For none offer accessible projects or ask for a project link. In both cases wait for explicit selection and verify membership in Projetos.
+For a configured project link, compare the issue repository URL with the mapped Projetos repository field using setup-notion's normalization. Check all pages. Use a unique match automatically. For multiple matches show the candidates with links. For none offer accessible projects or ask for a project link. In both cases wait for explicit selection and verify membership in Projetos.
 
 Search all Specs by the canonical issue URL in the mapped issue field, across projects. Never interpret failed or incomplete reads as absence. Only zero matches allow creation. Otherwise show matching links and offer an update instead. Stop on refusal. Resolve multiple matches explicitly before proceeding. For updates retain management data, skip creation questions and reconcile differences before final approval.
 
 ## Prepare the business spec for preview
 
-Use the effective setup-notion mapping and current native template. Combine the template's title prefix, if present, with the localized source title in `specs.properties.title` without repeating the prefix. Write for customers, product and engineering in the publication language. Route content by meaning to the configured `specs.sections` headings, including renamed sections.
+Use the effective setup-notion mapping and applicable layout. Combine the template's title prefix, if present, with the localized source title in `specs.properties.title` without repeating the prefix. Write for customers, product and engineering in the publication language. Route content by meaning to the available headings, including renamed sections.
 
 | Source | Key | Content |
 | --- | --- | --- |
@@ -68,7 +68,7 @@ Ask separately for each change that could overwrite a contribution or whose orig
 
 ## Collect creation choices and request approval
 
-For creation offer current category and priority options using the shared list rules. Suggest only a category based on the issue. Require explicit valid choices for both even with a single option. Offer a blank due date or a real calendar date in DD/MM/AAAA without time. Ask again for missing required choices or invalid input. Inherit owner and status from the native template.
+For creation, use only configured management choices and preserve other initial values. For each configured category or priority field, offer current options using the shared list rules. Suggest only a category based on the issue. Require an explicit valid choice even with a single option. If a due date is configured, offer a blank value or a real calendar date in DD/MM/AAAA without time. Ask again for missing required choices or invalid input.
 
 Show the complete proposal in the publication language:
 
@@ -80,7 +80,7 @@ Invite approval, adjustments or cancellation. Stop on cancellation. Validate cha
 
 ## Recheck before writing
 
-Immediately before creating, updating or resuming page edits, reread the issue title and body and repeat destination validation. Check both schemas, project, native template, defaults, options, approved choices and any existing page against the reviewed state. Stop on incompatibility. For material changes refresh affected choices and decisions, reconcile existing content and obtain fresh approval of the complete preview before repeating these checks. Follow only the approved operation.
+Immediately before creating, updating or resuming page edits, reread the issue title and body and repeat destination validation. Check applicable schemas, project link, creation default, options, approved choices and any existing page against the reviewed state. Stop on incompatibility. For material changes refresh affected choices and decisions, reconcile existing content and obtain fresh approval of the complete preview before repeating these checks. Follow only the approved operation.
 
 ## Publish the approved update
 
@@ -94,9 +94,9 @@ Read back the same page to verify the reconciled preview and preserved content. 
 
 Immediately repeat the issue URL lookup before creating. If a match appears, return to the existing page flow. If the connector cannot apply the native template or safely edit its sections, explain the missing capability and stop.
 
-Create one page in Specs using the configured native template. Include the canonical issue URL in the creation request and retain the returned page ID and link. Allow for asynchronous template application. Re-read until the expected layout is present, pausing on timeout. Never rebuild the template or replace the page body.
+Create one page in Specs using the current source default. Include the canonical issue URL in the creation request and retain the returned page ID and link. Allow for asynchronous template application. Re-read until the expected layout is present, pausing on timeout. Never rebuild the template or replace the page body.
 
-Fill only the approved title, project relation, issue URL, category, priority, date-only or empty due date and mapped section content. Preserve template formatting, icon, owner and status defaults, Tasks, related tasks section and embedded database. Verify the resulting page against the approved preview and preserved structure by reading it back. Return the verified page link even if GitHub sharing is skipped or fails.
+Fill only the approved title, project relation, issue URL, configured management values and mapped section content. Preserve template formatting, icon, owner and status defaults, Tasks, related tasks section and embedded database. Verify the resulting page against the approved preview and preserved structure by reading it back. Return the verified page link even if GitHub sharing is skipped or fails.
 
 ## Share the verified link after creation or update
 
@@ -112,7 +112,7 @@ On partial failure report confirmed steps, known issue and page links, the faile
 
 For any interrupted creation or update:
 
-1. Repeat source intake and destination validation, including effective settings, both live schemas, native template, project and URL search. Verify the original page by ID and issue URL. Never switch pages or create a replacement. If creation was uncertain, an empty search cannot prove failure. Wait for confirmation. Only confirmed non-creation allows restarting the creation flow.
+1. Repeat source intake and destination validation, including effective settings, applicable live schemas, creation default for pending creation, configured project and URL search. Verify the original page by ID and issue URL. Never switch pages or create a replacement. If creation was uncertain, an empty search cannot prove failure. Wait for confirmation. Only confirmed non-creation allows restarting the creation flow.
 2. For partial creation wait for template application. Read the entire page including nested content. Compare the current source, destination and remaining edits with the approved preview, accounting for confirmed writes. Preserve completed work and later contributions.
 3. If approval or its exact preview is unavailable, anything material changed or authorship is unclear, rebuild the proposal, reconcile each conflict and obtain explicit approval of a fresh complete preview. Keep existing management data. For partial creation validate remaining creation choices again.
 4. Apply the pre-write checks above, then resume only outstanding approved edits on that ID using the original operation's preservation rules. Only fill untouched placeholders or fields unless a replacement was specifically reconciled and approved. Never reapply the template. Verify the complete page before sharing.
