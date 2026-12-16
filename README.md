@@ -48,7 +48,9 @@ Issues escritas à mão funcionam mesmo sem seções. Em caso de dúvida, forne�
 
 Se configurar Projetos, a skill compara o repositório da issue com os endereços em SSH ou HTTPS, ignorando a barra final e o sufixo `.git`. Confira a correspondência única ou escolha entre várias pelos links. Se nenhuma corresponder, pesquise ou informe um link da fonte correta. Só prossiga sem vínculo por escolha explícita quando permitido.
 
-A gestão é opcional. No setup, escolha por propriedade se deseja preservar o valor inicial, responder na criação, revisar uma sugestão ou usar um valor fixo. Confira os valores iniciais e as mudanças na prévia. Se uma opção fixa desaparecer, corrija a configuração, desative o campo ou omita-o nessa execução quando possível.
+A gestão é opcional. No setup, escolha por propriedade se deseja preservar o valor inicial, responder na criação, revisar uma sugestão ou usar um valor fixo.
+
+Para campos mapeados sem comportamento definido, a criação sugere o Status inicial, a Categoria pelo conteúdo e a Prioridade pelo impacto. Para Prazo, informe uma data ou escolha deixar em branco. Os demais campos sem comportamento mantêm o valor inicial. Esses padrões valem também para mapeamentos antigos, dispensam novo setup e não alteram suas configurações. Confira os valores iniciais e as mudanças na prévia. Se uma opção fixa desaparecer, corrija a configuração, desative o campo ou omita-o nessa execução quando possível.
 
 A skill procura a URL completa da issue até a última página de resultados da fonte escolhida, mesmo que o título ou o Projeto tenha mudado. Outras fontes são independentes. Uma consulta interrompida ou incompleta bloqueia a criação. Se houver correspondências, confira os links e escolha comparar, atualizar ou cancelar. Em caso de duplicatas, indique a página desejada.
 
