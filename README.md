@@ -8,7 +8,7 @@ A prévia e a publicação seguem o idioma da conversa. Peça “publique em fra
 
 ## Instalação
 
-Use um agente que leia skills em `SKILL.md` e possa gravar arquivos privados no diretório do usuário. Autentique os conectores pelo próprio agente e confira os acessos.
+Use um agente que leia skills em `SKILL.md` com acesso ao diretório do usuário para salvar configurações entre sessões. Autentique os conectores pelo próprio agente e confira os acessos.
 
 - **Notion** deve identificar o workspace, consultar bases, esquemas, relações, modelos e páginas, criar páginas com o modelo nativo e editar seções preservando conteúdo incorporado.
 - **GitHub** deve ler issues, visibilidade e comentários. Para publicar o link de retorno, permita também comentar.
@@ -25,7 +25,9 @@ Bastam um título gravável e uma propriedade de URL ou texto que permita gravar
 
 Na verificação de leitura, o conector identificou o workspace, a relação e o padrão estruturado da fonte. O esquema mostrou nomes e tipos sem IDs individuais. A contagem SQL pela URL completa da issue, usando o nome da propriedade, retornou zero correspondências. Não foram verificadas permissões de escrita, gravação por nome nem a representação de um padrão em branco. Veja também os [cenários simulados](tests/2.md).
 
-A configuração global fica em `~/.config/notion-skills/config.json`. Em um repositório, peça “Use setup-notion para trocar apenas o modelo de Specs neste repositório”. Para `loja/app`, os ajustes ficam em `~/.config/notion-skills/repos/github.com/loja/app.json` e prevalecem somente nas chaves definidas. Mantenha esses arquivos privados e sem credenciais. Peça “Use setup-notion para validar Specs” para conferir o resultado sem gravar alterações.
+A [configuração privada](notion/setup-notion/references/settings.md) usa JSON versionado fora da instalação e do Git. A configuração global fica em `~/.config/notion-skills/config.json`. Peça “Use setup-notion para fixar apenas a propriedade Fonte para a URL da issue em loja/app”. Apenas esse ajuste fica em `~/.config/notion-skills/repos/github.com/loja/app.json`, mesmo trabalhando em outro repositório. Peça para removê-lo e voltar a herdar o valor global. Confira a origem das escolhas e os ajustes que ocultam alterações globais. Para conferir sem salvar, peça “Valide apenas Specs em loja/app”.
+
+Troque o único workspace pelo setup global. Ajustes antigos ficam guardados até que você precise corrigir ou remover os incompatíveis. Para mudar o modelo, altere o padrão no Notion. Ao atualizar uma instalação antiga, revise a conversão proposta antes de confirmar. Se um arquivo estiver ilegível, restaure-o ou corrija-o antes de continuar. Sem armazenamento persistente, confirme a configuração temporária para a conversa atual e repita o setup em outra sessão. Veja os [cenários de configuração](tests/3.md).
 
 ## Publicação
 

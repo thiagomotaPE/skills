@@ -1,16 +1,44 @@
 # Shared user settings
 
-On every invocation and after setup, reload global `~/.config/notion-skills/config.json` and the target repository's private `~/.config/notion-skills/repos/<host>/<owner>/<repo>.json`. Always use the supplied issue repository, even outside a checkout or inside another repository. Otherwise use the specified repository or current Git remote. Normalize GitHub SSH and HTTPS addresses to lowercase host, owner and repository, stripping a trailing slash and .git suffix. Use only safe path segments. Ask for the repository identity if ambiguous or required for local setup. Fall back to global settings alone only when no repository is known.
+## Resolve scope
 
-Treat missing files as empty. Stop on unreadable or malformed settings without overwriting them. Merge recursively by key, preferring repository values and inheriting every other global value. Use this effective configuration for validation and publication. For explicit global edits, validate global settings alone. Request only missing information or requested changes.
+On invocation and after setup reload the needed files under private `~/.config/notion-skills/`, outside the installation and version control. Only setup-notion writes them.
 
-For changes, clarify global or repository scope before validation if unspecified. Patch only confirmed fields in that file. To restore inheritance, remove only the selected override key and validate the resulting effective settings before saving. To pin a value locally, explicitly store it even if it equals today's global value. Ask if intent is unclear. Never copy unrelated inherited values. Show which values are inherited and which are local. Recompute and report the effective result, including overrides that mask global edits.
+- `config.json` holds global settings including the sole active workspace.
+- `repos/<host>/<owner>/<repo>.json` holds individual overrides. Always use the **issue repository**, even in another checkout. Otherwise use the specified repository or current Git remote. Normalize SSH and HTTPS addresses to lowercase host, owner and repository, stripping trailing slashes and a final `.git`. Require safe single path segments. Ask when ambiguous or needed for repository scope.
 
-Use UTF-8 JSON with up to three top-level objects. Store only these settings:
+Clarify edit scope before validation. For global work validate global settings alone. For repository work and publication, overlay the target overrides on global settings, replacing each source, property or behavior as a unit. Show effective choices with their origins. Pin even an equal value when requested. Remove only the requested override to restore inheritance. Never copy unrelated inherited values. Validate the proposed result for the requested modules and dependencies before saving. For global changes inspect private overrides for affected keys and warn which repositories mask the change before confirmation. Flag any gaps in that check.
 
-- `workspace`, `projects.source` and `specs.source` hold verified references such as `{"id":"..."}` or a unique canonical resource URL or path when no usable ID exists.
-- `projects.properties` and `specs.properties` map the keys in [validation](validation.md) to references such as `{"id":"..."}` or `{"name":"Ticket link","type":"url"}` within the source. Replace each reference as a unit.
+## Format
 
-Keep both files private, outside skill distributions and version control. Exclude credentials, personal data, content, unneeded links and snapshots of options or defaults.
+Use UTF-8 JSON with integer `version` 2 and only the confirmed entries needed. Example global file:
 
-Show the destination, selected resources and mappings. For validation only, report findings without writing. For setup, confirm the proposed settings, then save locally and read back to verify. Report the path and outcome. If persistence fails, identify what remains unsaved and preserve previous settings.
+```json
+{
+  "version": 2,
+  "workspace": {"id": "W"},
+  "specs": {
+    "source": {"id": "S", "workspace": {"id": "W"}},
+    "properties": {
+      "title": {"id": "T", "source": {"id": "S", "workspace": {"id": "W"}}},
+      "issue": {"name": "Ticket link", "type": "url", "source": {"id": "S", "workspace": {"id": "W"}}}
+    }
+  }
+}
+```
+
+Use the same module shape for `projects`. Use [verified references](resources.md), including a unique `url` or `path` when an ID is unavailable. Use [property keys](validation.md) and individually confirmed optional mappings. Store per-field behavior under `specs.behaviors` by mapping key with `mode`, a verified property reference and only a permitted fixed `value` when applicable. For optional fields, an explicit `{"disabled":true}` in place of a mapping suppresses inheritance until removed. Exclude credentials, personal data, content, schemas, option lists, templates, sections and language preferences. If a value cannot be stored safely, offer to ask at use time.
+
+## Changes of context
+
+Switch workspace only via global setup. Keep untouched entries bound to their original workspace, source and property, including in partially updated files. These nested references record identity only. Never activate another workspace through an override. On use, verify each required binding against its effective parent. If stale or uncertain, identify the affected key and offer partial setup to rebind or remove it. Never silently inherit around it or match by name across contexts. Unaffected modules and compatible repositories continue.
+
+## Load and save
+
+Treat only confirmed absence as empty. For any required unreadable, malformed or unsupported file, stop and identify the path for repair or restoration. Never overwrite, ignore or bypass it with another scope or temporary settings.
+
+For recognized unversioned files from the previous release, resolve `workspace.id`, module `sourceId` and property IDs in their original context. Verify bindings before use, asking when uncertain. Explain that `specs.templateId` and `specs.sections` are obsolete and never apply them. Offer conversion through setup only. Show every conversion and removal for confirmation. Leave the original intact unless all retained entries can be safely represented and verified.
+
+For validation only report findings without writing. Otherwise show scope, path, before/after changes, effective result and limits. Obtain separate confirmation per [interaction](interaction.md). Stage only approved changes privately alongside the file. Verify the staged JSON and check the original is unchanged before atomic replacement. Retain the previous state until rereading and comparing the saved result. On failure preserve or restore the original, including prior absence. Report the verified outcome and unsaved changes.
+
+If safe persistence is unavailable, explain why and offer settings for this conversation only. Apply the same scope, validation, summary and separate confirmation before use. Retain confirmed changes in conversation, applying them within their scope after each reload, including on return to the caller. Never write them automatically or assume they survive a new session.
