@@ -39,8 +39,6 @@ For missing settings or repairs, offer setup-notion for just the affected mappin
 
 During pre-write checks and recovery, repeat the reads and validation below without restarting operation selection. Retain confirmed selections while valid. For an existing target verify that the URL lookup still identifies the selected page. Pause on uncertain identity.
 
-For a configured project link, compare the issue repository URL with the mapped Projetos repository field using setup-notion's normalization. Check all pages. Use a unique match automatically. For multiple matches show the candidates with links. For none offer accessible projects or ask for a project link. In both cases wait for explicit selection and verify membership in Projetos.
-
 ### Locate the publication
 
 On every lookup, query the mapped issue property for equality with the full canonical issue URL across the selected Specs source only, regardless of view, title or project. Follow all continuations, even after an empty batch or a match. If access fails, results are truncated or completeness is uncertain, report the blocker and pause even with partial matches.
@@ -48,6 +46,12 @@ On every lookup, query the mapped issue property for equality with the full cano
 Only a confirmed zero allows proposing creation. Keep an uncertain earlier creation pending until non-creation is confirmed independently.
 
 Show matching links and offer to compare, update or cancel. Stop on cancellation. With multiple distinct pages require an explicit page selection, including when new duplicates appear during rechecks. Never infer the target from the current project. For comparison show differences against the selected page and wait for an update request or cancellation. For updates retain management data, skip creation questions and reconcile differences before final approval.
+
+### Resolve a configured project after lookup
+
+Only after establishing creation or selecting a page for comparison or update, validate the relation target and repository mapping per shared validation. Never create a project. Compare the issue repository with the mapped repository values using [settings](../setup-notion/references/settings.md) normalization for HTTPS, SCP-style Git SSH and ssh:// URLs. Cover all pages in Projetos. Pause on incomplete results.
+
+Use a unique verified match automatically. For multiple matches show distinguishing context and links and require a selection. With none, offer search or a direct page link. Verify any selection against the exact relation source and show its repository, flagging discrepancies for explicit confirmation. Only proceed unlinked when permitted and explicitly chosen. Show the effect on any initial or existing relation and reconcile changes on updates.
 
 ## Determine the layout for a new page
 
@@ -81,7 +85,7 @@ For updates, treat uncertain authorship as a possible manual edit. Ask separatel
 
 ## Collect creation choices and request approval
 
-For creation, use only configured management choices and preserve other initial values. For each configured category or priority field, offer current options using the shared list rules. Suggest only a category based on the issue. Require an explicit valid choice even with a single option. If a due date is configured, offer a blank value or a real calendar date in DD/MM/AAAA without time. Ask again for missing required choices or invalid input.
+For creation only, follow the [management behaviors](../setup-notion/references/validation.md) for enabled fields. Show initial values before choices, distinguishing empty from unknown. Resolve unknowns before overriding defaults. For ask and suggest, offer to keep the initial value, choose a valid alternative or clear it if allowed. Use shared list rules and wait for explicit choices. Preserve all unconfigured defaults. Show initial and proposed values together in the preview and leave preserved fields out of writes.
 
 Show the complete proposal in the publication language:
 

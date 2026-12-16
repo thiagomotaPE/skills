@@ -43,7 +43,9 @@ Na criação, confira o padrão atual da fonte na prévia. Com página em branco
 
 Issues escritas à mão funcionam mesmo sem seções. Em caso de dúvida, forneça a URL da issue. A skill relê o título e o corpo completos no GitHub e usa apenas critérios de aceite explícitos. Comentários, sub-issues e rascunhos não acrescentam requisitos. Peça ajustes de redação na prévia. Para mudar uma regra ou decisão, peça ao responsável que atualize a issue e avise a skill para reler a fonte.
 
-Confira o projeto encontrado pelo repositório da issue. Se necessário, escolha entre os projetos disponíveis. Na criação, escolha Categoria e Prioridade e informe o Prazo em DD/MM/AAAA ou deixe em branco. Status e Responsável vêm do modelo.
+Se configurar Projetos, a skill compara o repositório da issue com os endereços em SSH ou HTTPS, ignorando a barra final e o sufixo `.git`. Confira a correspondência única ou escolha entre várias pelos links. Se nenhuma corresponder, pesquise ou informe um link da fonte correta. Só prossiga sem vínculo por escolha explícita quando permitido.
+
+A gestão é opcional. No setup, escolha por propriedade se deseja preservar o valor inicial, responder na criação, revisar uma sugestão ou usar um valor fixo. Confira os valores iniciais e as mudanças na prévia. Se uma opção fixa desaparecer, corrija a configuração, desative o campo ou omita-o nessa execução quando possível.
 
 A skill procura a URL completa da issue até a última página de resultados da fonte escolhida, mesmo que o título ou o Projeto tenha mudado. Outras fontes são independentes. Uma consulta interrompida ou incompleta bloqueia a criação. Se houver correspondências, confira os links e escolha comparar, atualizar ou cancelar. Em caso de duplicatas, indique a página desejada.
 

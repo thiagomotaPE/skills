@@ -7,6 +7,17 @@ Inspect the relevant live source schema and connector capabilities for the opera
 
 For an enabled project link, verify `specs.properties.project` is a writable relation targeting the exact Projetos source. For Projetos, map `projects.properties.repository` to a readable URL or text property containing the repository URL. Management fields, tasks, specific templates and section names are never prerequisites for configuring Specs.
 
+## Optional management on creation
+
+During Specs setup offer per-property behavior for any management fields the team wants to configure. Show the choices and any fixed values in the setup summary. Leave other initial values intact. Use [settings](settings.md) to bind each behavior to its property.
+
+- `preserve` leaves the initial value untouched.
+- `ask` requests a choice at creation.
+- `suggest` offers a reasoned value for explicit confirmation. Ask if evidence is insufficient.
+- `fixed` proposes the configured value without a separate question.
+
+At setup and before use, verify the binding and live type. For changes, validate writability, current options and every proposed value including fixed values against the actual field and connector constraints. Check calendar validity and clarify ambiguous dates without requiring a local format. Never invent options or substitute a removed value. Follow optional mapping recovery for incompatible settings.
+
 ## Verify each capability separately
 
 1. Identify each property within its verified source by stable ID when available. Otherwise require a unique exact name and compatible type in the live schema. Accept a rename automatically only when identity is proven (e.g. the same ID) and type remains compatible. Use the live name without rewriting settings. If the saved ID cannot be verified or the saved name alone no longer matches, treat even a single plausible field or a reused name as a suggestion. Show the old and proposed references and ask before using a replacement. Use meaning and type to suggest mappings regardless of language. Ask about ambiguous alternatives.
