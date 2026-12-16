@@ -39,7 +39,13 @@ During pre-write checks and recovery, repeat the reads and validation below with
 
 For a configured project link, compare the issue repository URL with the mapped Projetos repository field using setup-notion's normalization. Check all pages. Use a unique match automatically. For multiple matches show the candidates with links. For none offer accessible projects or ask for a project link. In both cases wait for explicit selection and verify membership in Projetos.
 
-Search all Specs by the canonical issue URL in the mapped issue field, across projects. Never interpret failed or incomplete reads as absence. Only zero matches allow creation. Otherwise show matching links and offer an update instead. Stop on refusal. Resolve multiple matches explicitly before proceeding. For updates retain management data, skip creation questions and reconcile differences before final approval.
+### Locate the publication
+
+On every lookup, query the mapped issue property for equality with the full canonical issue URL across the selected Specs source only, regardless of view, title or project. Follow all continuations, even after an empty batch or a match. If access fails, results are truncated or completeness is uncertain, report the blocker and pause even with partial matches.
+
+Only a confirmed zero allows proposing creation. Keep an uncertain earlier creation pending until non-creation is confirmed independently.
+
+Show matching links and offer to compare, update or cancel. Stop on cancellation. With multiple distinct pages require an explicit page selection, including when new duplicates appear during rechecks. Never infer the target from the current project. For comparison show differences against the selected page and wait for an update request or cancellation. For updates retain management data, skip creation questions and reconcile differences before final approval.
 
 ## Prepare the business spec for preview
 
