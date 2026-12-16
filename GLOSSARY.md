@@ -15,7 +15,7 @@ Issue do GitHub cujo título e corpo contêm a versão oficial da spec.
 _Avoid_ — rascunho da conversa.
 
 **Spec de negócio**  
-Versão da spec em português brasileiro que explica os requisitos e o impacto das decisões para clientes, produto e desenvolvimento. Preserva os cenários, as exceções e os limites da entrega.  
+Versão da spec que explica os requisitos e o impacto das decisões em linguagem acessível a clientes e às equipes de produto e desenvolvimento. Preserva os cenários, as exceções e os limites da entrega.
 _Avoid_ — resumo executivo, cópia da issue.
 
 **Critério de aceite**  
@@ -24,16 +24,26 @@ _Avoid_ — procedimento de teste.
 
 ### Publicação
 
+**Destino de publicação**
+
+Fonte de dados de uma base do Notion em que a equipe mantém as specs de negócio. Uma base pode reunir mais de uma fonte.
+_Avoid_ — workspace, visualização.
+
+**Mapeamento**
+
+Correspondência entre um conceito da publicação e uma propriedade ou área de conteúdo do destino, independentemente do nome usado pela equipe.
+_Avoid_ — tradução literal.
+
 **Projeto**  
 Registro no Notion que reúne as specs de uma iniciativa e indica o repositório associado.  
 _Avoid_ — repositório.
 
 **Modelo de spec**  
-Modelo da base de specs que define a apresentação, as seções e os valores iniciais de uma spec de negócio.  
+Modelo nativo da base de specs que define a apresentação, as áreas de conteúdo e os valores iniciais de uma spec de negócio.
 _Avoid_ — modelo da issue.
 
 **Prévia**  
-Proposta de criação ou atualização que apresenta a issue de origem, o projeto, as propriedades e o conteúdo para aprovação.  
+Proposta de criação ou atualização que apresenta a issue de origem, as propriedades, o conteúdo e, quando aplicável, o projeto para aprovação.
 _Avoid_ — página publicada.
 
 **Dados de gestão**  
