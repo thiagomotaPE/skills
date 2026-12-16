@@ -9,7 +9,11 @@ For an enabled project link, verify `specs.properties.project` is a writable rel
 
 ## Optional management on creation
 
-For each confirmed management mapping, offer all four modes individually. Recommend the following defaults by mapped meaning, regardless of the live name or mapping key. Respect explicit choices, including inherited ones. Offer the same modes for other fields such as Assignee or Sprint without imposing a default. Preserve other initial values unless configured.
+For new mappings of the four concepts below under `specs.properties`, record the confirmed meaning in the key (`status`, `category`, `priority` or `deadline`). Keep the verified property reference even when its live name differs. Preserve existing keys and their behavior bindings. Never overwrite an unrelated mapping.
+
+On creation, use the meaning recorded in the effective key. For legacy mappings, also recognize equivalent keys in other languages or infer a clear meaning from the verified live name and type. If plausible meanings remain ambiguous, clarify only when the distinction affects a pending creation decision. Use the answer for this run without setup or changes to settings. Never reopen an explicit behavior choice.
+
+For each confirmed management mapping, offer all four modes individually. Recommend the following defaults by mapped meaning. Respect explicit choices, including inherited ones. Offer the same modes for other fields such as Assignee or Sprint without imposing a default. Preserve other initial values unless configured.
 
 | Meaning | Recommended mode | Basis at creation |
 | --- | --- | --- |
