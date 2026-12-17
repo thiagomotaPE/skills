@@ -7,6 +7,28 @@ Inspect the relevant live source schema and connector capabilities for the opera
 
 For an enabled project link, verify `specs.properties.project` is a writable relation targeting the exact Projetos source. For Projetos, map `projects.properties.repository` to a readable URL or text property containing the repository URL. Management fields, tasks, specific templates and section names are never prerequisites for configuring Specs.
 
+## Tasks
+
+Under `tasks.properties`, require distinct writable `title` and `issue` as for Specs (use the sub-issue URL), plus a writable `spec` relation to the exact Specs source. Apply the capability checks below to Tasks independently. Never omit the required relation.
+
+Verify each relation target in the active workspace against its saved binding and any effective destination. Without Specs settings, confirm the intended source directly from the relation with the user. Do not create or change Specs settings during Tasks setup. For publication require the matching Specs source and queryable `specs.properties.issue` to locate exactly one published spec by its parent issue URL. Offer partial setup for missing lookup settings and create-notion-spec for a confirmed missing page.
+
+Offer optional mappings individually by meaning and live type. Check enabled fields for writability and supported values without applying Specs creation behaviors.
+
+- `project` must relate to the same Projetos source as the spec's project relation. Verify against any configured Projetos source. For Tasks alone, confirm that target using the live Specs relation without requiring repository mapping. At publication require the corresponding readable `specs.properties.project` to inherit the published spec's project.
+- `category` accepts an existing selection from readable current options. Verify that it can be left empty. For `status`, verify a status or selection with all three choices below.
+- Map `number` to a number and `createdAt` and `updatedAt` independently to dates supporting GitHub timestamps. Exclude automatic Notion timestamps and internal IDs.
+
+For a target mismatch show expected and actual source links. Offer a compatible relation, correction in Notion followed by revalidation or explicit setup of the intended destination. Never retarget a relation yourself.
+
+### Initial task status
+
+| GitHub | Notion |
+| --- | --- |
+| Open, including reopened | A fazer |
+| Closed as completed | Finalizado |
+| Closed as not planned | Cancelado |
+
 ## Optional management on creation
 
 For new mappings of the four concepts below under `specs.properties`, record the confirmed meaning in the key (`status`, `category`, `priority` or `deadline`). Keep the verified property reference even when its live name differs. Preserve existing keys and their behavior bindings. Never overwrite an unrelated mapping.

@@ -1,10 +1,12 @@
-﻿# Specs do GitHub no Notion
+# Specs do GitHub no Notion
 
 Use `setup-notion` para configurar o destino e `create-notion-spec` para publicar uma spec de negócio. O título e o corpo atuais da issue são a referência oficial. Cada publicação é manual.
 
+Com `create-notion-task`, publique as tarefas de uma spec ou apenas a tarefa de uma sub-issue. As tarefas usam títulos e conteúdo em português.
+
 As perguntas seguem de Q1 em diante, inclusive ao passar pelo setup parcial. Responda em texto livre, por letra quando inequívoca ou por identificador, como `Q2 b`. Você pode responder em partes, pedir mais opções, buscar ou informar um valor para validação. Aceitar sugestões em grupo vale só para a rodada atual. Confirme, ajuste ou cancele a configuração e a publicação separadamente.
 
-A prévia e a publicação seguem o idioma da conversa. Peça “publique em francês” para revisar o texto em francês e continuar a conversa em português. A escolha vale só para essa operação.
+A prévia e a publicação da spec seguem o idioma da conversa. Peça “publique em francês” para revisar o texto em francês e continuar a conversa em português. A escolha vale só para essa operação.
 
 ## Instalação
 
@@ -14,13 +16,17 @@ Use um agente que leia skills em `SKILL.md` e autentique os conectores pelo pró
 - **Prévia** requer leitura da issue no GitHub e consulta completa pela URL na fonte. Para criar, identifique o padrão atual. Para atualizar, leia a página publicada e seus blocos aninhados.
 - **Criação** requer gravar a URL junto com a nova página. Com padrão em branco confirmado, insira a estrutura da issue. Com padrão estruturado, o conector deve ler e aplicar o modelo nativo.
 - **Edição** exige alterações localizadas que preservem conteúdo incorporado. Releia a página para verificar o resultado. A atualização independe do modelo atual.
-- **Compartilhamento** requer consultar a visibilidade do repositório e todos os comentários da issue no GitHub. Para publicar o link de retorno, permita também comentar.
+- **Compartilhamento da spec** requer consultar a visibilidade do repositório e todos os comentários da issue no GitHub. Para publicar o link de retorno, permita também comentar.
 
-Baixe ou clone este repositório. Copie as pastas [setup-notion](notion/setup-notion/) e [create-notion-spec](notion/create-notion-spec/) inteiras, lado a lado, para o diretório de skills do usuário reconhecido pelo agente. Inclua ambos os `SKILL.md` e [setup-notion/references](notion/setup-notion/references/). Não é necessário instalar um runtime. Se usar um importador, confira se a publicação consegue ler os arquivos Markdown da outra skill. Recarregue as skills e confira se ambos os nomes aparecem.
+Baixe ou clone este repositório. Copie as pastas [setup-notion](notion/setup-notion/), `create-notion-task` e [create-notion-spec](notion/create-notion-spec/) inteiras, lado a lado, para o diretório de skills do usuário reconhecido pelo agente. Inclua todos os `SKILL.md` e [setup-notion/references](notion/setup-notion/references/). Não é necessário instalar um runtime. Se usar um importador, confira se a publicação consegue ler os arquivos Markdown da outra skill. Recarregue as skills e confira se os três nomes aparecem.
 
-Se faltar uma referência, reinstale as duas pastas da mesma versão, recarregue e repita o pedido. Apenas `setup-notion` salva configurações. Em outra sessão, com o mesmo perfil, peça uma prévia a partir de qualquer repositório para conferir o destino salvo.
+Se faltar uma referência, reinstale as pastas da mesma versão, recarregue e repita o pedido. Apenas `setup-notion` salva configurações. Em outra sessão, com o mesmo perfil, peça uma prévia a partir de qualquer repositório para conferir o destino salvo.
 
 ## Configuração
+
+Peça “Configure apenas Tasks em loja/app” ou “Configure Specs e Tasks globalmente”. Em Tasks, mapeie título, URL consultável da sub-issue e relação com a fonte de Specs. Projeto, categoria, status, número e datas do GitHub são opcionais. A relação de projeto deve apontar para a mesma fonte usada pela spec. [Configurar apenas Tasks](tests/29.md) mantém Specs intacta.
+
+Antes de publicar tarefas, configure a busca da spec pela URL da issue e, se necessário, o vínculo de projeto em Specs. Publique a spec de negócio com `create-notion-spec` se ainda não existir. Em loja/app, peça “Use create-notion-task #17” para as sub-issues diretas da spec ou informe o número de uma sub-issue para tratar só ela. Confira a prévia antes de aprovar. Specs continua disponível sem Tasks.
 
 Peça “Use setup-notion para configurar o Notion no escopo global”. Por padrão, configure o workspace e Specs. Informe nomes ou links se quiser. Para bases homônimas, confira os caminhos e as propriedades. Se houver várias fontes, escolha a que receberá as specs. Uma visualização pode mostrar apenas parte da fonte.
 

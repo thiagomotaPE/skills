@@ -27,7 +27,7 @@ Use UTF-8 JSON with integer `version` 2 and only the confirmed entries needed. E
 }
 ```
 
-Use the same module shape for `projects`. Use [verified references](resources.md), including a unique `url` or `path` when an ID is unavailable. Use [property keys](validation.md) and individually confirmed optional mappings. Store per-field behavior under `specs.behaviors` by mapping key with `mode`, a verified property reference and only a permitted fixed `value` when applicable. For optional fields, an explicit `{"disabled":true}` in place of a mapping suppresses inheritance until removed. Exclude credentials, personal data, content, schemas, option lists, templates, sections and language preferences. If a value cannot be stored safely, offer to ask at use time.
+Use the same module shape for `projects` and `tasks`. For task relations include a verified `target` source reference (same shape as `source`) inside the property binding. Keep Tasks independent of Specs settings. Existing installations need no Tasks entry. Use [verified references](resources.md), including a unique `url` or `path` when an ID is unavailable. Use [property keys](validation.md) and individually confirmed optional mappings. Store per-field behavior under `specs.behaviors` by mapping key with `mode`, a verified property reference and only a permitted fixed `value` when applicable. For optional fields, an explicit `{"disabled":true}` in place of a mapping suppresses inheritance until removed. Exclude credentials, personal data, content, schemas, option lists, templates, sections and language preferences. If a value cannot be stored safely, offer to ask at use time.
 
 ## Changes of context
 
