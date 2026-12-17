@@ -2,6 +2,10 @@
 
 Follow [settings](settings.md), [resources](resources.md) and [validation](validation.md) for the effective issue repository. Delegate settings changes to setup-notion. Keep connectors read-only until explicit [preview approval](interaction.md#authorization). Apply these rules per publication, pausing affected items on uncertainty.
 
+## Partial setup
+
+If required settings are missing, offer setup-notion for just those settings and their prerequisites. Preserve the requested issue URLs, scope, publication language and pending answers. On confirmation, resume the same request and revalidate the destination. Setup confirmation never authorizes publication. On cancellation, stop the affected operation without external writes.
+
 ## Identity
 
 On every lookup, query the mapped issue property for equality with the full canonical issue URL across the selected source only, regardless of view, title or project. Follow all continuations, even after an empty batch or a match. If access fails, results are truncated or completeness is uncertain, report the blocker and pause even with partial matches.

@@ -47,7 +47,7 @@ Show matching links and offer to compare, update or cancel. Stop on cancellation
 
 ### Resolve a configured project after lookup
 
-Only after establishing creation or selecting a page for comparison or update, validate the relation target and repository mapping per shared validation. Never create a project. Compare the issue repository with the mapped repository values using [settings](../setup-notion/references/settings.md) normalization for HTTPS, SCP-style Git SSH and ssh:// URLs. Cover all pages in Projetos. Pause on incomplete results.
+Only after establishing creation or selecting a page for comparison or update, validate the relation target and repository mapping per shared validation. Never create a project. Compare the issue repository with the mapped repository values using [settings](../setup-notion/references/settings.md) normalization for HTTPS, SCP-style Git SSH and ssh:// URLs. Cover all pages in Projects. Pause on incomplete results.
 
 Use a unique verified match automatically. For multiple matches show distinguishing context and links and require a selection. With none, offer search or a direct page link. Verify any selection against the exact relation source and show its repository, flagging discrepancies for explicit confirmation. Only proceed unlinked when permitted and explicitly chosen. Show the effect on any initial or existing relation and reconcile changes on updates.
 

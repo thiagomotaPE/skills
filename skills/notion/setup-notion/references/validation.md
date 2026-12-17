@@ -5,7 +5,7 @@ Inspect the relevant live source schema and connector capabilities for the opera
 - `specs.properties.title` must be a writable title.
 - `specs.properties.issue` must be a writable URL or text property that stores the full canonical issue URL without truncation and supports exact lookup. A body link or general search cannot substitute.
 
-For an enabled project link, verify `specs.properties.project` is a writable relation targeting the exact Projetos source. For Projetos, map `projects.properties.repository` to a readable URL or text property containing the repository URL. Management fields, tasks, specific templates and section names are never prerequisites for configuring Specs.
+For an enabled project link, verify `specs.properties.project` is a writable relation targeting the exact Projects source. For Projects, map `projects.properties.repository` to a readable URL or text property containing the repository URL. Management fields, tasks, specific templates and section names are never prerequisites for configuring Specs.
 
 ## Tasks
 
@@ -15,7 +15,7 @@ Verify each relation target in the active workspace against its saved binding an
 
 Offer optional mappings individually by meaning and live type. Check enabled fields for writability and supported values without applying Specs creation behaviors.
 
-- `project` must relate to the same Projetos source as the spec's project relation. Verify against any configured Projetos source. For Tasks alone, confirm that target using the live Specs relation without requiring repository mapping. At publication require the corresponding readable `specs.properties.project` to inherit the published spec's project.
+- `project` must relate to the same Projects source as the spec's project relation. Verify against any configured Projects source. For Tasks alone, confirm that target using the live Specs relation without requiring repository mapping. At publication require the corresponding readable `specs.properties.project` to inherit the published spec's project.
 - `category` accepts an existing selection from readable current options. Verify that it can be left empty. For `status`, verify a status or selection with all three choices below.
 - Map `number` to a number and `createdAt` and `updatedAt` independently to dates supporting GitHub timestamps. Exclude automatic Notion timestamps and internal IDs.
 
