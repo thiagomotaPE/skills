@@ -1,0 +1,58 @@
+# Changelog
+
+## v1.0.0
+
+- test: verify installed Notion instructions across distribution channels &#40;&#35;38&#41;
+- ci: release validated skill collections from main &#40;&#35;48&#41;
+- test: record isolated marketplace upgrades and preview walkthrough &#40;&#35;38&#41;
+- ci: validate skill distribution and bilingual catalogs on pull requests &#40;&#35;46&#41;
+- docs: retain manual installation and update instructions &#40;&#35;45&#41;
+- docs: use the verified VS Code install command &#40;&#35;45&#41;
+- feat: support Copilot CLI and VS Code installation from GitHub &#40;&#35;43&#41;
+- feat: support Gemini CLI category installation &#40;&#35;44&#41;
+- docs: guide first-time users through installation and previews in both languages &#40;&#35;45&#41;
+- feat: document and verify skills.sh installation &#40;&#35;40&#41;
+- feat&#40;codex&#41;: install the collection from the author marketplace &#40;&#35;41&#41;
+- feat: distribute the collection through Claude Code &#40;&#35;42&#41;
+- docs: guide skill contributions and maintainer review &#40;&#35;47&#41;
+- feat: group Notion skills by category and resume after partial setup &#40;&#35;39&#41;
+- docs: record distribution decisions for &#35;38
+- atualizando docs
+- Reconcile task sources and resume unfinished initial properties &#40;&#35;28&#41;
+- Isolate task failures and reconcile uncertain writes on resume &#40;&#35;36&#41;
+- Reconcile linked Notion tasks and review changed batch proposals &#40;&#35;35&#41;
+- Review and patch existing Notion tasks in place &#40;&#35;33&#41;
+- Preview GitHub metadata and initial Notion task properties &#40;&#35;31&#41;
+- Review task acceptance criteria and incoming blockers &#40;&#35;32&#41;
+- Publish direct tasks under one batch preview &#40;&#35;34&#41;
+- Review and publish one direct Notion task &#40;&#35;30&#41;
+- Configure Tasks independently and share publication rules &#40;&#35;29&#41;
+- Retain confirmed management meanings across sessions and resolve legacy mappings on creation
+- Review pending management choices together before creation &#40;&#35;27&#41;
+- Apply creation defaults to active mappings without effective behavior &#40;&#35;26&#41;
+- Offer creation behavior per management mapping in Specs setup &#40;&#35;25&#41;
+- atualizando contexto
+- Scope Notion checks, clarify criteria placement and resolve linked page IDs &#40;&#35;10&#41;
+- Verify sharing and resume pending issue comments safely &#40;&#35;22&#41;
+- Publish only the approved spec and recover interrupted writes on the same page &#40;&#35;21&#41;
+- Resolve optional Projects after issue lookup and validate per-field creation choices &#40;&#35;18&#41;
+- Recover incompatible mappings through partial setup &#40;&#35;15&#41;
+- Honor the current Notion source default for new specs &#40;&#35;19&#41;
+- Review and verify targeted changes to existing specs &#40;&#35;20&#41;
+- Scope and verify versioned Notion settings per issue repository &#40;&#35;13&#41;
+- Resolve existing specs by complete issue URL lookup in the destination source &#40;&#35;17&#41;
+- Keep business specs faithful to the current source issue &#40;&#35;16&#41;
+- Discover and validate minimal Notion destinations &#40;&#35;12&#41;
+- Guide numbered choices and language across Notion skills &#40;&#35;14&#41;
+- Share installed Notion skill references and document recovery &#40;&#35;11&#41;
+- docs: configure Matt Pocock skills and document domain decisions
+- Revalidate Notion publication and repository overrides on retry &#40;&#35;1&#41;
+- Document portable Notion skill installation and publication &#40;&#35;9&#41;
+- Reconcile and update existing Notion specs in place &#40;&#35;8&#41;
+- Publish approved Notion specs and resume pending GitHub links &#40;&#35;7&#41;
+- Resolve Notion destination and require approval of the full preview &#40;&#35;6&#41;
+- Prepare mapped Brazilian Portuguese business specs and acceptance criteria &#40;&#35;5&#41;
+- Configure Notion modules independently with repository overrides &#40;&#35;3&#41;
+- Validate and share Notion setup across sessions &#40;&#35;2&#41;
+- Resolve and read the official GitHub spec on request &#40;&#35;4&#41;
+- Initial commit
