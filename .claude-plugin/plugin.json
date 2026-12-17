@@ -1,0 +1,7 @@
+{
+  "name": "thiagomotape-skills",
+  "version": "1.0.0",
+  "description": "Configure Notion and preview or publish business specs and tasks from GitHub issues.",
+  "author": { "name": "Thiago Mota" },
+  "skills": ["./skills/notion/"]
+}
