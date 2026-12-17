@@ -19,6 +19,8 @@ Choose **one channel per agent**. Installation needs no Notion credentials. If m
 
 For skills.sh, replace `cursor` with your agent ID. Both publishers read [shared rules](skills/notion/setup-notion/references/) from `setup-notion`. Include it even when selecting just one publisher. Restart and check that each selected skill appears once. If a reference is missing, stop before writing, reinstall all three from the same revision, reload and retry the original request.
 
+**Manual installation** — Download or clone this repository. Copy the complete `setup-notion`, `create-notion-spec` and `create-notion-task` folders from [skills/notion/](skills/notion/) side by side into the user skills directory for your agent. Include every `SKILL.md` and all of `setup-notion/references/`. Reload and check all three names. To update, replace the three folders together from the same checkout of `main`.
+
 ## Catalog
 
 ### Notion
