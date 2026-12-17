@@ -19,6 +19,8 @@ Escolha **um canal por agente**. A instalação dispensa credenciais do Notion. 
 
 No skills.sh, troque `cursor` pelo identificador do agente. As duas skills de publicação leem [regras compartilhadas](skills/notion/setup-notion/references/) da `setup-notion`. Inclua essa dependência mesmo se escolher apenas uma delas. Reinicie o agente e confira se cada skill aparece uma única vez. Se faltar uma referência, interrompa antes de gravar, reinstale as três skills da mesma versão, recarregue e repita o pedido original.
 
+**Instalação manual** — Baixe ou clone este repositório. Copie as pastas completas `setup-notion`, `create-notion-spec` e `create-notion-task` de [skills/notion/](skills/notion/) lado a lado para o diretório de skills do usuário reconhecido pelo agente. Inclua todos os `SKILL.md` e todo o conteúdo de `setup-notion/references/`. Recarregue e confira os três nomes. Para atualizar, substitua as três pastas juntas a partir da mesma revisão da `main`.
+
 ## Catálogo
 
 ### Notion
