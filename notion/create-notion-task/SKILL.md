@@ -17,7 +17,7 @@ For one sub-issue, require its immediate native parent as the spec issue. Read b
 
 Resolve Tasks for the sub-issue repository and Specs for the parent repository. Validate the shared workspace, mappings and exact relation targets. Apply shared identity lookup in Specs using the parent's URL. Stop on duplicates and show the matches. For confirmed absence suggest create-notion-spec and stop. For exactly one page, link it through the mapped spec relation. When the task project is mapped, read the spec's complete project relation and inherit its single verified project. Pause on a missing or ambiguous required project.
 
-Apply shared identity lookup across Tasks using the sub-issue URL. For multiple matches report all links and stop this item. For one match retain its identity and use the shared update rules. Only for zero matches determine the live creation layout.
+Apply shared identity lookup across Tasks using the sub-issue URL. For multiple matches report all links and stop this item. For one match retain its identity and use the shared update rules. For zero matches, check for unresolved prior attempts under Recovery before determining the live creation layout.
 
 Write a concise Portuguese title with exactly one “Task — ” prefix, removing repeated prefixes. Explain the delivery in accessible Portuguese in “O que vai ser desenvolvido”, preserving necessary technical details. Follow [task content](references/content.md) and [management properties](references/management.md). Match native areas by meaning. Generate the sections from the sub-issue only for a confirmed blank default.
 
@@ -37,4 +37,12 @@ Repeat source selection, parent and task lookups, preparation and shared recheck
 
 For an approved creation, create only on reconfirmed absence, setting the canonical URL in the creation request. Follow shared creation and waiting rules. Fill only approved properties and editable areas, preserving icons, formatting and extra sections.
 
-Reread the complete page and verify unique identity, title, URL, relations, properties, content and preserved layout against the preview. Return the verified link on success. On uncertain creation, incomplete application or mismatch, report pending work with any known link. On retry repeat lookups and inspect existing progress before proposing remaining edits. Never blindly repeat creation.
+Reread the complete page and verify unique identity, title, URL, relations, properties, content and preserved layout against the preview. Count success only after all checks pass.
+
+## Recovery
+
+Apply throughout preparation, publication and verification. Stop the whole batch immediately on invalid shared configuration, loss of shared access or inability to identify the published spec uniquely. Preserve verified work and mark unstarted items with the common blocker. For an isolated issue or page failure, pause only that item and continue with other valid approved items. If the scope is unclear, establish shared access and identity before continuing.
+
+Report each canonical GitHub URL, available Notion links, outcome and any remaining work with its cause and next step. Separate verified creations and updates, unchanged pages, confirmed failures, incomplete pages, uncertain outcomes and skipped items. A lost response or failed verification leaves the effect uncertain unless a live read establishes it. Include known page IDs and attempted changes for handoff.
+
+On resumption, use the conversation or prior report to identify uncertain attempts. Repeat shared identity lookup and inspect known page IDs, full content and relations. Reconcile progress against the intended result. If identity disagrees or a previous creation remains uncertain even after zero matches, keep it pending under shared identity rules. Never repeat a write whose effect is still unknown. Verify completed work without rewriting it. Review and approve only remaining changes through the normal flow.
