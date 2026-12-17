@@ -13,7 +13,7 @@ Escolha **um canal por agente**. A instalação dispensa credenciais do Notion. 
 | [Codex CLI](docs/install/codex.pt-BR.md) | `codex plugin marketplace add thiagomotaPE/skills --ref main`<br>`codex plugin add thiagomotape-skills@thiagomotape` |
 | [Claude Code](docs/install/claude.pt-BR.md) | `claude plugin marketplace add thiagomotaPE/skills`<br>`claude plugin install thiagomotape-skills@thiagomotape` |
 | [GitHub Copilot CLI](docs/install/copilot.pt-BR.md) | `copilot plugin marketplace add thiagomotaPE/skills`<br>`copilot plugin install thiagomotape-skills@thiagomotape` |
-| [VS Code](docs/install/copilot.pt-BR.md) | Agent Customizations → Browse → Configure Marketplaces → Add Marketplace → `thiagomotaPE/skills` → instale `thiagomotape-skills` |
+| [VS Code](docs/install/copilot.pt-BR.md) | `Chat: Install Plugin from Source` → `thiagomotaPE/skills` → instale `thiagomotape-skills` |
 | [Gemini CLI](docs/install/gemini.pt-BR.md) | `gemini skills install https://github.com/thiagomotaPE/skills.git --path skills/notion` |
 | [skills.sh](docs/install/skills-sh.pt-BR.md) (outros agentes) | `npx skills add thiagomotaPE/skills -a cursor --skill setup-notion create-notion-spec create-notion-task` |
 
