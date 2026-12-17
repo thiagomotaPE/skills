@@ -6,13 +6,7 @@ Use the GitHub issue number for `number`. Preserve the full GitHub timestamps fo
 
 ## Initial status
 
-When `status` is mapped, read the current state and closure reason. Use the matching live option on creation only.
-
-| GitHub | Notion |
-| --- | --- |
-| Open, including reopened | A fazer |
-| Closed as completed | Finalizado |
-| Closed as not planned | Cancelado |
+When `status` is mapped, read the current state and closure reason. Use the [initial task status mapping](../../setup-notion/references/validation.md#initial-task-status) on creation only.
 
 If a closed issue has an unclear reason, flag it for review before assigning a status. On updates report discrepancies and retain the page status.
 

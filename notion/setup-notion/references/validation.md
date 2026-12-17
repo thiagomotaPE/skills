@@ -16,10 +16,18 @@ Verify each relation target in the active workspace against its saved binding an
 Offer optional mappings individually by meaning and live type. Check enabled fields for writability and supported values without applying Specs creation behaviors.
 
 - `project` must relate to the same Projetos source as the spec's project relation. Verify against any configured Projetos source. For Tasks alone, confirm that target using the live Specs relation without requiring repository mapping. At publication require the corresponding readable `specs.properties.project` to inherit the published spec's project.
-- `category` accepts an existing selection from readable current options. Verify that it can be left empty. For `status`, verify a status or selection with the available choices A fazer, Finalizado and Cancelado.
+- `category` accepts an existing selection from readable current options. Verify that it can be left empty. For `status`, verify a status or selection with all three choices below.
 - Map `number` to a number and `createdAt` and `updatedAt` independently to dates supporting GitHub timestamps. Exclude automatic Notion timestamps and internal IDs.
 
 For a target mismatch show expected and actual source links. Offer a compatible relation, correction in Notion followed by revalidation or explicit setup of the intended destination. Never retarget a relation yourself.
+
+### Initial task status
+
+| GitHub | Notion |
+| --- | --- |
+| Open, including reopened | A fazer |
+| Closed as completed | Finalizado |
+| Closed as not planned | Cancelado |
 
 ## Optional management on creation
 
