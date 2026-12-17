@@ -1,0 +1,7 @@
+{
+  "name": "thiagomotape-skills",
+  "version": "1.0.0",
+  "description": "Publish GitHub specs and tasks to Notion with a preview before writing.",
+  "author": { "name": "Thiago Mota" },
+  "skills": "./skills/"
+}

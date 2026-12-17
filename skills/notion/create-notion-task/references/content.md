@@ -1,12 +1,16 @@
 # Task content
 
-## Critérios de aceite
+## Acceptance criteria
+
+For a generated section, use the heading “Critérios de aceite”.
 
 Present each explicit acceptance criterion from the sub-issue as a separate checkbox in the preview and a native Notion to-do on the page. Preserve conditions and exceptions. Start new checks unchecked and retain the state of still-valid checks on updates.
 
 Only when explicit criteria are absent, derive observable outcomes solely from the sub-issue requirements. Flag each derived criterion in the preview and show its supporting requirement. If no verifiable condition follows, ask for clarification before approval.
 
-## Bloqueios
+## Blockers
+
+For a generated section, use the heading “Bloqueios”.
 
 Read every page of GitHub's native `blockedBy` for this sub-issue. Include only open issues preventing this work. Exclude issues this work blocks. Combine these with explicit current impediments in the body, including non-issue obstacles. Ignore incidental mentions and resolved dependencies. Deduplicate by canonical issue URL, retaining useful explanations.
 

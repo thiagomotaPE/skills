@@ -11,11 +11,11 @@ Resolve links from this installed SKILL.md. If a required reference is missing o
 
 ## Choose the operation
 
-Support adding, updating or validating any subset of Workspace, Projetos, Specs and Tasks. Default to Workspace and Specs. Offer Projetos when requested or when discovery suggests a relevant relation. Respect explicit partial scope. Check only requested modules and their dependencies.
+Support adding, updating or validating any subset of Workspace, Projects, Specs and Tasks. Default to Workspace and Specs. Offer Projects when requested or when discovery suggests a relevant relation. Respect explicit partial scope. Check only requested modules and their dependencies.
 
 - Workspace needs only its verified identity.
-- Projetos needs Workspace and the project source with its repository mapping.
-- Specs needs Workspace and a source with the two required properties in [validation](references/validation.md). Check Projetos only when the requested operation includes a configured or requested project link.
+- Projects requires Workspace and the project source with its repository mapping.
+- Specs needs Workspace and a source with the two required properties in [validation](references/validation.md). Check Projects only when the requested operation includes a configured or requested project link.
 - Tasks needs Workspace and the three required [task mappings](references/validation.md#tasks). Verify relation targets without configuring other modules. When setting up both destinations, use the proposed Specs source for validation.
 
 For a partial mapping repair, verify the affected binding, its parents and dependencies only. Leave unrelated mappings unchecked and report that limited scope. Follow the recovery choices in validation and return the confirmed result or cancellation to the caller.
