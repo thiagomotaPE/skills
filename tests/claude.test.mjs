@@ -1,7 +1,8 @@
+import { notionNames, checkNotion } from "./notion.mjs";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readFileSync, readdirSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { test } from "node:test";
@@ -36,27 +37,38 @@ test("Claude Code marketplace installs the complete collection from this reposit
   const names = plugin.skills.flatMap(path => readdirSync(new URL(path, root))
     .filter(name => readFileSync(new URL(`${path}${name}/SKILL.md`, root), "utf8").length));
   assert.equal(new Set(names).size, names.length);
-  for (const name of ["setup-notion", "create-notion-spec", "create-notion-task"]) {
+  for (const name of notionNames) {
     assert.ok(names.includes(name), `Missing Claude skill: ${name}`);
   }
 });
 
-test("Claude identifies invalid plugin metadata", { skip: !process.env.TEST_CLAUDE }, t => {
+test("Claude installs in a clean profile and rejects invalid plugin metadata", { skip: !process.env.TEST_CLAUDE }, t => {
   const profile = mkdtempSync(join(tmpdir(), "claude-test-"));
   t.after(() => rmSync(profile, { recursive: true, force: true }));
-  const validate = path => spawnSync("claude", ["plugin", "validate", path], {
+  const plugin = (...args) => spawnSync("claude", ["plugin", ...args], {
+    cwd: profile, timeout: 30000,
     encoding: "utf8",
-    env: { ...process.env, CLAUDE_CONFIG_DIR: profile, CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1" }
+    env: { PATH: process.env.PATH, SystemRoot: process.env.SystemRoot, TEMP: profile, TMP: profile,
+      HOME: profile, USERPROFILE: profile, CLAUDE_CONFIG_DIR: profile, CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1" }
   });
+  const validate = path => plugin("validate", path);
   for (const file of ["marketplace", "plugin"]) {
     const result = validate(fileURLToPath(new URL(`.claude-plugin/${file}.json`, root)));
     assert.equal(result.status, 0, result.error?.message ?? result.stdout + result.stderr);
     if (file === "plugin") {
-      for (const skill of ["setup-notion", "create-notion-spec", "create-notion-task"]) {
+      for (const skill of notionNames) {
         assert.ok(result.stdout.includes(`thiagomotape-skills:${skill}`), result.stdout);
       }
     }
   }
+  for (const args of [["marketplace", "add", resolve(fileURLToPath(root))], ["install", "thiagomotape-skills@thiagomotape"]]) {
+    const result = plugin(...args);
+    assert.equal(result.status, 0, result.error?.message ?? result.stdout + result.stderr);
+  }
+  const installed = JSON.parse(readFileSync(join(profile, "plugins/installed_plugins.json")));
+  const entries = installed.plugins["thiagomotape-skills@thiagomotape"];
+  assert.equal(entries.length, 1);
+  checkNotion(join(entries[0].installPath, "skills/notion"));
   const folder = join(profile, ".claude-plugin");
   mkdirSync(folder);
   const path = join(folder, "plugin.json");

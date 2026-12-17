@@ -1,7 +1,8 @@
+import { notionNames, checkNotion } from "./notion.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { cpSync, readdirSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { globSync, cpSync, readdirSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -17,7 +18,7 @@ test("VS Code can resolve the GitHub source and all Notion skills in the Claude 
   const plugin = json(entry.source + ".claude-plugin/plugin.json");
   assert.equal(plugin.name, entry.name);
   assert.ok(plugin.skills.includes("./skills/notion/"));
-  for (const name of ["setup-notion", "create-notion-spec", "create-notion-task"]) {
+  for (const name of notionNames) {
     const file = new URL(entry.source + "skills/notion/" + name + "/SKILL.md", root);
     assert.match(readFileSync(file, "utf8"), new RegExp("^name: " + name + "$", "m"));
   }
@@ -55,6 +56,9 @@ test("Copilot CLI installs and updates the marketplace from Git", { skip: !proce
     .flatMap(dir => readdirSync(join(repo, dir))).length;
   assert.match(plugin("install", id), new RegExp("Installed " + count + " skills"));
   assert.match(plugin("list"), /thiagomotape-skills@thiagomotape/);
+  const copies = globSync("**/setup-notion/SKILL.md", { cwd: profile });
+  assert.ok(copies.length, profile);
+  for (const copy of copies) checkNotion(join(profile, copy, "../.."));
   mkdirSync(join(config, "repos", "github.com", "loja"), { recursive: true });
   const files = ["config.json", "repos/github.com/loja/app.json"];
   for (const file of files) writeFileSync(join(config, file), JSON.stringify({ file }));

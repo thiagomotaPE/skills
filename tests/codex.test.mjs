@@ -1,3 +1,4 @@
+import { notionNames, checkNotion } from "./notion.mjs";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -73,13 +74,12 @@ test('Codex installs and refreshes the bundle in an empty profile', {
     writeFileSync(manifest, JSON.stringify({...plugin,version}));
     cli('add thiagomotape-skills@thiagomotape');
     const skills = await listSkills(options);
-    for (const name of ['create-notion-spec','create-notion-task','setup-notion']) {
+    for (const name of notionNames) {
       const found = skills.filter(s => s.enabled && s.name.split(':').at(-1) === name);
       assert.equal(found.length, 1, name);
       assert.equal(found[0].pluginId, 'thiagomotape-skills@thiagomotape');
       assert.ok(found[0].path.includes(version));
-      const rules = join(dirname(found[0].path), '../setup-notion/references/publication.md');
-      assert.ok(readFileSync(rules, 'utf8').length);
+      if (name === 'setup-notion') checkNotion(dirname(dirname(found[0].path)));
     }
     for (const path of settings) {
       if (version === plugin.version) {

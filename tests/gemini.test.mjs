@@ -1,3 +1,4 @@
+import { notionNames, checkNotion } from "./notion.mjs";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { execFileSync } from "node:child_process";
@@ -7,7 +8,6 @@ import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const source = "https://github.com/thiagomotaPE/skills.git";
-const names = ["setup-notion", "create-notion-spec", "create-notion-task"];
 
 test("both Gemini guides install the complete Notion category from GitHub", () => {
   for (const locale of ["", ".pt-BR"]) {
@@ -38,8 +38,9 @@ test("Gemini discovers each skill once and restores references without changing 
       { env, cwd, encoding: "utf8", stdio: "pipe", timeout: 60000 });
     const install = () => skills("install", source, "--path", "skills/notion", "--consent");
     install();
+    checkNotion(join(home, ".gemini/skills"));
     const list = skills("list");
-    for (const name of names) assert.equal(list.split(/\r?\n/).filter(line => line.trim().startsWith(name)).length, 1, list);
+    for (const name of notionNames) assert.equal(list.split(/\r?\n/).filter(line => line.trim().startsWith(name)).length, 1, list);
     const config = join(home, ".config/notion-skills");
     assert.equal(existsSync(config), false);
     const settings = ["config.json", "repos/github.com/loja/app.json"].map(path => join(config, path));
