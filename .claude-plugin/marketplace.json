@@ -1,0 +1,12 @@
+{
+  "name": "thiagomotape",
+  "owner": { "name": "Thiago Mota" },
+  "metadata": { "description": "Agent skills by Thiago Mota" },
+  "plugins": [
+    {
+      "name": "thiagomotape-skills",
+      "source": "./",
+      "description": "Thiago Mota's collection of agent skills for Notion and GitHub workflows."
+    }
+  ]
+}
